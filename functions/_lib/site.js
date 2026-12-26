@@ -24,6 +24,7 @@ export function lastmod(value) {
 const STATIC_PAGES = [
   { path: '/', changefreq: 'daily', priority: '1.0' },
   { path: '/catalog', changefreq: 'daily', priority: '0.9' },
+  { path: '/products', changefreq: 'daily', priority: '0.9' },
   { path: '/guide.html', changefreq: 'monthly', priority: '0.5' },
 ];
 
@@ -65,7 +66,7 @@ export async function buildSitemap(env, origin) {
     if (!param) continue;
     seenCatParams.add(param);
     urls.push({
-      loc: origin + '/catalog?cat=' + encodeURIComponent(param),
+      loc: origin + '/products?cat=' + encodeURIComponent(param),
       changefreq: 'weekly', priority: '0.8',
     });
   }

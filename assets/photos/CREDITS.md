@@ -13,14 +13,18 @@ BY-SA có ghi công tới được từ site tại trang Hướng dẫn
   bắt buộc ghi công. **Nợ hồ sơ:** README/hồ sơ sẵn có không ghi
   tác giả và URL trang ảnh Pexels cụ thể; không bịa — cần bổ sung
   URL gốc khi truy lại được nguồn tải ban đầu.
-- **uniform (đồng phục)** — `assets/photos/hero-duel.jpg`
-  (1600×788): ảnh kendo thật sẵn có của shop, nguồn Pexels theo
-  README, Pexels License như trên, không bắt buộc ghi công.
-  **Giới hạn đã biết:** trùng ảnh hero trang chủ; chưa tìm được
-  ảnh keikogi/hakama riêng giấy phép rõ mà đúng kendo (ứng viên
-  Wikimedia Commons tìm được là aikido/iaido, dùng sẽ sai ngữ
-  cảnh) nên giữ tạm và khai nợ. **Nợ hồ sơ** tác giả/URL Pexels
-  cụ thể như bogu.
+- **uniform (đồng phục)** — `assets/photos/cat-uniform.jpg`
+  (790×1185): "禅 剣衣袴.jpg" của **花野隆二**, Wikimedia Commons —
+  kendogi chàm và hakama trải phẳng, không men/bogu. Trang file:
+  https://commons.wikimedia.org/wiki/File:%E7%A6%85_%E5%89%A3%E8%A1%A3%E8%A2%B4.jpg
+  Giấy phép **CC BY-SA 3.0**
+  (https://creativecommons.org/licenses/by-sa/3.0/), xác minh qua
+  Commons API ngày 26/12/2026. Nghĩa vụ: ghi công tác giả + link
+  giấy phép; dùng nguyên bản (tile hiển thị `object-fit:cover`
+  cắt khung trình duyệt, file không sửa); bản phái sinh chia sẻ
+  cùng giấy phép. Ghi công trên site: `guide.html#photo-credits`.
+  Nhãn hãng trên cổ áo là một phần ảnh gốc, không phải sản phẩm
+  shop bán.
 - **shinai** — `assets/photos/cat-shinai.jpg` (960×682, bản thu
   nhỏ của file gốc 1833×1302): "Shinai.jpg" của **Pacifier**,
   Wikimedia Commons. Trang file:

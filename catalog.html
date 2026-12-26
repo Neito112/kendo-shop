@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catalog sản phẩm — KENDOMART</title>
-<meta name="description" content="Catalog KENDOMART: lọc bogu, đồng phục, shinai, bokken và phụ kiện kendo theo danh mục, thương hiệu, khoảng giá và tình trạng hàng.">
+<title>Catalog — KENDOMART</title>
+<meta name="description" content="Catalog KENDOMART: bogu, đồng phục, shinai, bokken, túi và phụ kiện kendo.">
 <meta name="theme-color" content="#141f33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -18,61 +18,29 @@
 <header class="site">
   <div class="wrap head">
     <a class="logo" href="index.html" aria-label="KENDOMART — Trang chủ"><img class="logo-img" src="assets/logo-kendomart.svg" alt="KENDOMART" width="196" height="43"></a>
-    <form class="search" action="catalog.html" method="get" role="search">
+    <form class="search" action="products.html" method="get" role="search">
       <input id="q" name="q" type="search" placeholder="Tìm bogu, shinai, hakama..." aria-label="Tìm sản phẩm">
       <button type="submit">Tìm</button>
     </form>
     <div class="head-actions">
-      <a class="btn hide-mobile" href="track.html">Tra đơn</a>
       <span id="authArea"><a class="btn indigo" href="login.html">Đăng nhập</a></span>
       <a class="btn primary" href="cart.html"><span class="cart-label-long">Giỏ hàng</span><span class="cart-label-short">Giỏ</span> (<span class="cart-count">0</span>)</a>
     </div>
   </div>
-  <nav class="cats" aria-label="Danh mục sản phẩm"><div class="wrap" id="catNav"></div></nav>
 </header>
 <main class="wrap page" id="main" tabindex="-1">
-  <p class="crumbs"><a href="index.html">Trang chủ</a> / <span id="catalogCrumb">Catalog</span></p>
-  <h1 id="catalogTitle" data-heading-vi="Tất cả sản phẩm" data-heading-en="All products">Tất cả sản phẩm</h1>
+  <h1>Mua sắm</h1>
   <section class="section sec-cats sec-cats--catalog reveal">
     <h2>Danh mục</h2>
-    <p class="lead">Bấm vào từng loại để xem sản phẩm, giá và size.</p>
     <div class="cat-grid" id="catGrid">
-      <a class="cat-tile cat-tile--bogu" href="catalog.html?cat=bogu"><span class="tile-media"><img src="assets/photos/bogu-stand.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">防具</span></span><span class="meta"><b>Bogu (giáp)</b><span>Giáp tập và thi đấu</span></span></a>
-      <a class="cat-tile cat-tile--uniform" href="catalog.html?cat=uniform"><span class="tile-media"><img src="assets/photos/hero-duel.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">道着</span></span><span class="meta"><b>Đồng phục</b><span>Kendogi và hakama</span></span></a>
-      <a class="cat-tile cat-tile--shinai" href="catalog.html?cat=shinai"><span class="tile-media"><img src="assets/photos/cat-shinai.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">竹刀</span></span><span class="meta"><b>Shinai</b><span>Shinai tre, nhiều size</span></span></a>
-      <a class="cat-tile cat-tile--bokken" href="catalog.html?cat=bokken"><span class="tile-media"><img src="assets/photos/cat-bokken.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">木刀</span></span><span class="meta"><b>Bokken</b><span>Kiếm gỗ tập kata</span></span></a>
-      <a class="cat-tile cat-tile--bag cat-tile--text" href="catalog.html?cat=bag"><span class="tile-media"><span class="tile-kanji" aria-hidden="true">袋</span></span><span class="meta"><b>Túi đựng</b><span>Túi bogu và shinai</span></span></a>
-      <a class="cat-tile cat-tile--goods" href="catalog.html?cat=goods"><span class="tile-media"><img src="assets/photos/cat-tenugui.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">手拭い</span></span><span class="meta"><b>Phụ kiện kendo</b><span>Tenugui, tsuba và đồ bảo hộ</span></span></a>
+      <a class="cat-tile cat-tile--bogu" href="products.html?cat=bogu"><span class="tile-media"><img src="assets/photos/bogu-stand.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">防具</span></span><span class="meta"><b>Bogu (giáp)</b><span>Giáp tập, thi đấu</span></span></a>
+      <a class="cat-tile cat-tile--uniform" href="products.html?cat=uniform"><span class="tile-media"><img src="assets/photos/cat-uniform.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">道着</span></span><span class="meta"><b>Đồng phục</b><span>Kendogi và hakama</span></span></a>
+      <a class="cat-tile cat-tile--shinai" href="products.html?cat=shinai"><span class="tile-media"><img src="assets/photos/cat-shinai.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">竹刀</span></span><span class="meta"><b>Shinai</b><span>Shinai tre</span></span></a>
+      <a class="cat-tile cat-tile--bokken" href="products.html?cat=bokken"><span class="tile-media"><img src="assets/photos/cat-bokken.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">木刀</span></span><span class="meta"><b>Bokken</b><span>Kiếm gỗ tập kata</span></span></a>
+      <a class="cat-tile cat-tile--bag cat-tile--text" href="products.html?cat=bag"><span class="tile-media"><span class="tile-kanji" aria-hidden="true">袋</span></span><span class="meta"><b>Túi đựng</b><span>Túi bogu và shinai</span></span></a>
+      <a class="cat-tile cat-tile--goods" href="products.html?cat=goods"><span class="tile-media"><img src="assets/photos/cat-tenugui.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">手拭い</span></span><span class="meta"><b>Phụ kiện kendo</b><span>Tenugui, tsuba</span></span></a>
     </div>
   </section>
-  <div class="catalog-layout">
-    <div class="filter-scrim" id="filterScrim"></div>
-    <aside class="filters" id="filters" aria-label="Bộ lọc sản phẩm">
-      <button class="btn small filter-close" id="filterClose" type="button" aria-label="Đóng bộ lọc">Đóng bộ lọc</button>
-      <div class="filter-group"><h3>Danh mục</h3><div id="filterCats"></div></div>
-      <div class="filter-group hidden" id="filterBrandGroup"><h3>Thương hiệu</h3><div id="filterBrands"></div></div>
-      <div class="filter-group"><h3>Khoảng giá</h3><div id="filterPrices"><a href="catalog.html" class="on">Mọi mức giá</a><a href="catalog.html?price=0-500000">Dưới 500.000₫</a><a href="catalog.html?price=500000-1500000">500.000₫ – 1.500.000₫</a><a href="catalog.html?price=1500000-4000000">1.500.000₫ – 4.000.000₫</a><a href="catalog.html?price=4000000-">Trên 4.000.000₫</a></div></div>
-      <div class="filter-group"><h3>Tình trạng</h3>
-      <label class="check"><input type="checkbox" id="filterStock"> Chỉ hiện hàng còn</label></div>
-    </aside>
-    <section>
-      <div class="toolbar">
-        <button class="btn filter-toggle" id="filterToggle" type="button" aria-controls="filters" aria-expanded="false">Bộ lọc</button>
-        <span class="total" id="catalogTotal"></span>
-        <label class="u-m0"><span class="sort-label">Sắp xếp</span>
-          <select id="sort" aria-label="Sắp xếp">
-            <option value="featured">Nổi bật</option>
-            <option value="new">Mới nhất</option>
-            <option value="priceAsc">Giá thấp đến cao</option>
-            <option value="priceDesc">Giá cao đến thấp</option>
-            <option value="name">Tên A-Z</option>
-          </select>
-        </label>
-      </div>
-      <div class="grid" id="grid"></div>
-      <div id="empty" class="empty-catalog hidden"></div>
-    </section>
-  </div>
   <section class="section sec-featured reveal hidden" id="featuredSection">
     <h2>Mua nhiều</h2>
     <div class="grid grid--featured" id="featuredGrid"></div>
@@ -88,49 +56,36 @@
   <section class="section sec-guide reveal">
     <div class="guide-layout">
       <div class="guide-head">
-        <h2>Hướng dẫn</h2>
-        <p class="lead">Đo size bogu, shinai và đồng phục trước khi đặt.</p>
+        <h2>Chọn size</h2>
       </div>
       <div class="guide-strip">
-        <a href="guide.html#bogu"><b>Đo bogu</b><span>Cách đo men, kote, do và tare theo cơ thể.</span></a>
-        <a href="guide.html#shinai"><b>Bảng size shinai</b><span>Size 28–39 theo tuổi, chiều dài và cân nặng tối thiểu.</span></a>
-        <a href="guide.html#uniform"><b>Size đồng phục</b><span>Kendogi chọn theo chiều cao; hakama đo từ eo xuống mắt cá chân.</span></a>
+        <a href="guide.html#bogu"><b>Đo bogu</b><span>Men, kote, do, tare.</span></a>
+        <a href="guide.html#shinai"><b>Size shinai</b><span>28–39 theo tuổi.</span></a>
+        <a href="guide.html#uniform"><b>Size đồng phục</b><span>Kendogi, hakama.</span></a>
       </div>
     </div>
   </section>
   <div class="trust"><div class="row">
-    <div><b>Giao hàng toàn quốc</b><span>Phí giao hiển thị rõ trước khi đặt</span></div>
-    <div><b>Thanh toán linh hoạt</b><span>COD hoặc chuyển khoản ngân hàng</span></div>
-    <div><b>Tra đơn không cần tài khoản</b><span>Chỉ cần mã đơn và số điện thoại</span></div>
-    <div><b>Tư vấn chọn size</b><span>Theo chiều cao và cấp độ tập luyện</span></div>
+    <div><b>Giao hàng toàn quốc</b><span>Phí giao rõ trước khi đặt</span></div>
+    <div><b>Thanh toán</b><span>COD hoặc chuyển khoản</span></div>
   </div></div>
 </main>
 <footer class="site">
   <div class="wrap cols">
     <div>
       <span class="brand"><img class="brand-img" src="assets/logo-kendomart-on-dark.svg" alt="KENDOMART" width="220" height="48"></span>
-      <p>Trang bị kendo: bogu, đồng phục, shinai, bokken và phụ kiện, chọn theo cấp độ tập luyện.</p>
+      <p>Trang bị kendo.</p>
     </div>
-    <div><h3>Danh mục</h3><div id="footCats"></div></div>
     <div><h3>Hỗ trợ</h3>
       <a href="guide.html">Hướng dẫn chọn size</a>
       <a href="track.html">Tra đơn hàng</a>
-      <a href="account.html">Tài khoản của tôi</a>
-      <a href="cart.html">Giỏ hàng</a>
     </div>
     <div><h3>Liên hệ</h3>
-      <p>Thông tin liên hệ và địa chỉ cửa hàng sẽ được cập nhật khi mở bán.</p>
-      <a href="login.html">Đăng nhập / Đăng ký</a>
+      <p>Liên hệ cập nhật khi mở bán.</p>
     </div>
   </div>
   <div class="wrap base"><span>© KENDOMART</span></div>
 </footer>
-<nav class="bottom-nav" aria-label="Điều hướng chính">
-  <a href="index.html" data-nav="home">Trang chủ</a>
-  <a href="catalog.html" data-nav="catalog">Catalog</a>
-  <a href="cart.html" data-nav="cart">Giỏ hàng</a>
-  <a href="track.html" data-nav="track">Tra đơn</a>
-</nav>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -291,8 +291,8 @@ function absolute(origin, pathOrUrl) {
 export function productUrl(origin, p) {
   return origin + '/product?slug=' + encodeURIComponent(p.slug || slugify(p.name));
 }
-export function catalogUrl(origin, catId) {
-  return origin + '/catalog' + (catId && catId !== 'all'
+export function productsUrl(origin, catId) {
+  return origin + '/products' + (catId && catId !== 'all'
     ? '?cat=' + encodeURIComponent(catId) : '');
 }
 
@@ -328,7 +328,12 @@ export function cardHtml(origin, categories, p) {
     '<div class="price">' + price + '</div>' + flashHtml(flashVariant) +
     '<span class="stock' + (stock <= 0 ? ' out' : '') + '">' +
     (stock <= 0 ? 'Hết hàng' : 'Còn ' + stock + ' sản phẩm') + '</span>' +
-    '<div class="row"><a class="btn" href="' + esc(href) + '">Chi tiết</a></div>' +
+    /* Một nút hành động duy nhất như card client: nhiều variant còn
+       hàng thì Chọn size, còn lại Chi tiết; ảnh + tiêu đề đã là
+       link chi tiết, không thêm nút thứ hai cùng đích. */
+    '<div class="row">' + (stock > 0 && activeVariants(p).length > 1
+      ? '<a class="btn indigo" href="' + esc(href) + '">Chọn size</a>'
+      : '<a class="btn" href="' + esc(href) + '">Chi tiết</a>') + '</div>' +
     '</div></article>';
 }
 
@@ -339,12 +344,12 @@ export function cardHtml(origin, categories, p) {
    crawler không chạy JS; bag chưa có ảnh giấy phép rõ nên nền
    giấy + kanji mờ. Nguồn/giấy phép: assets/photos/CREDITS.md. */
 const CAT_TILE = {
-  bogu: ['/assets/photos/bogu-stand.jpg', '防具', 'Giáp tập và thi đấu'],
-  uniform: ['/assets/photos/hero-duel.jpg', '道着', 'Kendogi và hakama'],
-  shinai: ['/assets/photos/cat-shinai.jpg', '竹刀', 'Shinai tre, nhiều size'],
+  bogu: ['/assets/photos/bogu-stand.jpg', '防具', 'Giáp tập, thi đấu'],
+  uniform: ['/assets/photos/cat-uniform.jpg', '道着', 'Kendogi và hakama'],
+  shinai: ['/assets/photos/cat-shinai.jpg', '竹刀', 'Shinai tre'],
   bokken: ['/assets/photos/cat-bokken.jpg', '木刀', 'Kiếm gỗ tập kata'],
   bag: [null, '袋', 'Túi bogu và shinai'],
-  goods: ['/assets/photos/cat-tenugui.jpg', '手拭い', 'Tenugui, tsuba và đồ bảo hộ'],
+  goods: ['/assets/photos/cat-tenugui.jpg', '手拭い', 'Tenugui, tsuba'],
 };
 export function catTilesHtml(categories, products) {
   return (categories || []).map((c) => {
@@ -353,7 +358,7 @@ export function catTilesHtml(categories, products) {
     const cls = 'cat-tile cat-tile--' +
       String(c.id).replace(/[^a-z0-9-]/gi, '') + (photo ? '' : ' cat-tile--text');
     const n = countInCategory(products || [], categories, c.id);
-    return '<a class="' + cls + '" href="/catalog?cat=' +
+    return '<a class="' + cls + '" href="/products?cat=' +
       encodeURIComponent(c.id) + '">' +
       '<span class="tile-media">' +
       (photo ? '<img src="' + photo + '" alt="" loading="lazy" decoding="async">' : '') +
@@ -392,47 +397,26 @@ export function pageShell({ origin, page, title, description, canonical,
     '<link rel="preload" as="style" href="/assets/app.css">',
     '<link rel="stylesheet" href="/assets/app.css">',
   ].join('\n');
-  const catLinks = ['<a href="/catalog"' +
-      (activeCat === 'all' ? ' class="on" aria-current="true"' : '') +
-      '>Tất cả</a>']
-    .concat((categories || []).map((c) =>
-      '<a href="/catalog?cat=' + encodeURIComponent(c.id) + '"' +
-      (activeCat === c.id ? ' class="on" aria-current="true"' : '') +
-      catAttrs(c) + catTitleAttrs(c) + '>' + esc(c.name) + '</a>'))
-    .concat(['<a href="/guide.html">Chọn size</a>']).join('');
-  const footCats = (categories || []).map((c) =>
-    '<a href="/catalog?cat=' + encodeURIComponent(c.id) + '"' +
-    catAttrs(c) + '>' + esc(c.name) + '</a>').join('');
   return '<!DOCTYPE html>\n<html lang="vi">\n<head>\n' + head + '\n</head>\n' +
     '<body data-page="' + esc(page) + '">\n' +
     '<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>\n' +
     '<header class="site"><div class="wrap head">' +
     '<a class="logo" href="/index.html" aria-label="KENDOMART — Trang chủ"><img class="logo-img" src="/assets/logo-kendomart.svg" alt="KENDOMART" width="196" height="43"></a>' +
-    '<form class="search" action="/catalog" method="get" role="search">' +
+    '<form class="search" action="/products" method="get" role="search">' +
     '<input id="q" name="q" type="search" placeholder="Tìm bogu, shinai, hakama..." aria-label="Tìm sản phẩm">' +
     '<button type="submit">Tìm</button></form>' +
-    '<div class="head-actions"><a class="btn hide-mobile" href="/track.html">Tra đơn</a>' +
+    '<div class="head-actions">' +
     '<span id="authArea"><a class="btn indigo" href="/login.html">Đăng nhập</a></span>' +
     '<a class="btn primary" href="/cart.html"><span class="cart-label-long">Giỏ hàng</span><span class="cart-label-short">Giỏ</span> (<span class="cart-count">0</span>)</a>' +
-    '</div></div>' +
-    '<nav class="cats" aria-label="Danh mục sản phẩm"><div class="wrap" id="catNav">' +
-    catLinks + '</div></nav></header>\n' +
+    '</div></div></header>\n' +
     mainHtml + '\n' +
     '<footer class="site"><div class="wrap cols"><div>' +
     '<span class="brand"><img class="brand-img" src="/assets/logo-kendomart-on-dark.svg" alt="KENDOMART" width="220" height="48"></span>' +
-    '<p>Trang bị kendo: bogu, đồng phục, shinai, bokken và phụ kiện, chọn theo cấp độ tập luyện.</p></div>' +
-    '<div><h3>Danh mục</h3><div id="footCats">' + footCats + '</div></div>' +
+    '<p>Trang bị kendo.</p></div>' +
     '<div><h3>Hỗ trợ</h3><a href="/guide.html">Hướng dẫn chọn size</a>' +
-    '<a href="/track.html">Tra đơn hàng</a><a href="/account.html">Tài khoản của tôi</a>' +
-    '<a href="/cart.html">Giỏ hàng</a></div>' +
-    '<div><h3>Liên hệ</h3><p>Thông tin liên hệ và địa chỉ cửa hàng sẽ được cập nhật khi mở bán.</p>' +
-    '<a href="/login.html">Đăng nhập / Đăng ký</a></div></div>' +
+    '<a href="/track.html">Tra đơn hàng</a></div>' +
+    '<div><h3>Liên hệ</h3><p>Liên hệ cập nhật khi mở bán.</p></div></div>' +
     '<div class="wrap base"><span>© KENDOMART</span></div></footer>\n' +
-    '<nav class="bottom-nav" aria-label="Điều hướng chính">' +
-    '<a href="/index.html" data-nav="home">Trang chủ</a>' +
-    '<a href="/catalog" data-nav="catalog">Catalog</a>' +
-    '<a href="/cart.html" data-nav="cart">Giỏ hàng</a>' +
-    '<a href="/track.html" data-nav="track">Tra đơn</a></nav>\n' +
     '<script src="/assets/app.js"></script>\n</body>\n</html>';
 }
 

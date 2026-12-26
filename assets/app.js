@@ -42,6 +42,15 @@
 
   var page = document.body.getAttribute('data-page') || '';
   var params = new URLSearchParams(location.search);
+  /* Link cũ catalog?cat=/q=/price=... (trang danh sách cũ) chuyển
+     sang trang danh sách riêng products, giữ nguyên query. Catalog
+     không tham số lọc là trang mua sắm riêng. */
+  if (page === 'catalog' && ['cat','q','brand','price','stock','sort','page']
+      .some(function (k) { return params.has(k); })) {
+    location.replace((/\.html$/i.test(location.pathname)
+      ? 'products.html' : '/products') + location.search);
+    return;
+  }
 
   var state = {
     data: null,
@@ -51,7 +60,8 @@
     demo: /\.github\.io$/.test(location.hostname),
     catalog: { cat: params.get('cat') || 'all', q: params.get('q') || '',
                brand: params.get('brand') || '', price: params.get('price') || '',
-               inStock: params.get('stock') === '1', sort: params.get('sort') || 'featured' },
+               inStock: params.get('stock') === '1', sort: params.get('sort') || 'featured',
+               pageNo: Math.max(1, parseInt(params.get('page'), 10) || 1) },
     selectedSize: '', selectedVariantId: '',
     addresses: [], cartSyncTimer: null,
     wishlistIds: [], wishlistItems: []
@@ -544,8 +554,11 @@
   /* Link giữ SSR trên Cloudflare (/catalog, /product?slug=); bản xem
      trước github.io và trang tĩnh .html dùng file tĩnh tương ứng. */
   var staticMode = state.demo || /\.html$/i.test(location.pathname);
-  function catalogLink(catId) {
-    var base = staticMode ? 'catalog.html' : '/catalog';
+  function catalogLink() {
+    return staticMode ? 'catalog.html' : '/catalog';
+  }
+  function productsLink(catId) {
+    var base = staticMode ? 'products.html' : '/products';
     return catId && catId !== 'all' ? base + '?cat=' + encodeURIComponent(catId) : base;
   }
   function productUrl(p) {
@@ -596,14 +609,16 @@
     'Đổi điểm thưởng': 'Redeem loyalty points',
     'Áp dụng thẻ quà / điểm': 'Apply gift card / points',
     'Flash sale': 'Flash sale', 'Số dư điểm': 'Points balance',
+    'Trang bị kendo.': 'Kendo gear.',
     'Trang bị kendo: bogu, đồng phục, shinai, bokken và phụ kiện, chọn theo cấp độ tập luyện.':
       'Kendo gear: bogu, uniforms, shinai, bokken and accessories, chosen for your level.',
     'Thông tin liên hệ và địa chỉ cửa hàng sẽ được cập nhật khi mở bán.':
       'Contact and store address will be updated when sales open.',
+    'Liên hệ cập nhật khi mở bán.': 'Contact details when sales open.',
     /* Nhãn tĩnh ở foot-line (HTML tĩnh + SSR ssr.js) là chữ giao
        diện nên vào từ điển. Tên danh mục lấy từ dữ liệu không
        dịch: các vùng render dữ liệu mang data-no-i18n hoặc nằm
-       trong #footCats/#catNav/#filterCats (i18nSkipped bỏ qua),
+       trong #filterCats (i18nSkipped bỏ qua),
        kể cả khi tên dữ liệu trùng hai nhãn tĩnh dưới đây. */
     'Đồng phục': 'Uniforms', 'Phụ kiện': 'Accessories',
     'Tạm dừng ảnh bìa': 'Pause cover images',
@@ -611,11 +626,21 @@
     'Điều hướng chính': 'Main navigation',
     /* Trang chủ */
     'Người tập mặc bogu cầm shinai': 'A practitioner in bogu holding a shinai',
-    'Trang bị kendo cho mọi cấp độ': 'Kendo gear for every level',
-    'Bán bogu, đồng phục, shinai, bokken, túi và phụ kiện theo cấp độ và ngân sách.':
-      'Bogu, uniforms, shinai, bokken, bags and accessories for every level and budget.',
-    'Mua sắm ngay': 'Shop now', 'Mua bộ bogu': 'Shop bogu sets',
-    'Mua sắm': 'Shop', 'Tài khoản': 'Account',
+    'Rèn người qua nguyên lý của kiếm':
+      'Character disciplined through the principles of the sword',
+    'Bogu, đồng phục, shinai, bokken, túi và phụ kiện kendo.':
+      'Bogu, uniforms, shinai, bokken, bags and kendo accessories.',
+    'Mua sắm ngay': 'Shop now', 'Mua sắm': 'Shop',
+    'Trang trước': 'Previous', 'Trang sau': 'Next',
+    'Phân trang': 'Pagination',
+    'Danh sách sản phẩm — KENDOMART': 'Products — KENDOMART', 'Mua bộ bogu': 'Shop bogu sets',
+    'Đo trước khi đặt: bogu, đồng phục, shinai.':
+      'Measure before ordering: bogu, uniforms, shinai.',
+    'Chiều dài tối đa, cân nặng tối thiểu theo chuẩn thi đấu.':
+      'Maximum length, minimum weight by competition rules.',
+    'Kiểm tra nan tre trước buổi tập; tra dầu định kỳ để tre không khô nứt.':
+      'Check the bamboo before practice; oil it regularly so it does not dry and crack.',
+    'Tài khoản': 'Account',
     'Liên kết cuối trang': 'Footer links',
     'Bấm vào từng loại để xem sản phẩm, giá và size.':
       'Tap a category to see products, prices and sizes.',
@@ -625,28 +650,25 @@
     'Hướng dẫn': 'Guides',
     'Đo size bogu, shinai và đồng phục trước khi đặt.':
       'Measure bogu, shinai and uniforms before ordering.',
-    'Đo bogu': 'Measuring bogu', 'Cách đo men, kote, do và tare theo cơ thể.':
-      'How to measure men, kote, do and tare for your body.',
-    'Bảng size shinai': 'Shinai size chart',
-    'Size 28–39 theo tuổi, chiều dài và cân nặng tối thiểu.':
-      'Sizes 28–39 by age, length and minimum weight.',
+    'Đo bogu': 'Measuring bogu', 'Men, kote, do, tare.': 'Men, kote, do, tare.',
+    'Size shinai': 'Shinai sizes',
+    '28–39 theo tuổi.': '28–39 by age.',
     'Size đồng phục': 'Uniform sizes',
-    'Kendogi chọn theo chiều cao; hakama đo từ eo xuống mắt cá chân.':
-      'Kendogi by height; hakama measured from waist to ankle.',
+    'Kendogi, hakama.': 'Kendogi, hakama.',
     'Giao hàng toàn quốc': 'Nationwide delivery',
-    'Phí giao hiển thị rõ trước khi đặt': 'Shipping fee shown clearly before ordering',
-    'Thanh toán linh hoạt': 'Flexible payment',
-    'COD hoặc chuyển khoản ngân hàng': 'COD or bank transfer',
+    'Phí giao rõ trước khi đặt': 'Shipping fee shown before ordering',
+    'Thanh toán': 'Payment',
+    'COD hoặc chuyển khoản': 'COD or bank transfer',
     'Tra đơn không cần tài khoản': 'Track without an account',
     'Chỉ cần mã đơn và số điện thoại': 'Just your order code and phone number',
     'Tư vấn chọn size': 'Size advice',
     'Theo chiều cao và cấp độ tập luyện': 'By height and training level',
-    'Giáp tập và thi đấu': 'Practice and competition armour',
+    'Giáp tập, thi đấu': 'Practice and competition armour',
     'Kendogi và hakama': 'Kendogi and hakama',
-    'Shinai tre, nhiều size': 'Bamboo shinai in many sizes',
+    'Shinai tre': 'Bamboo shinai',
     'Kiếm gỗ tập kata': 'Wooden swords for kata practice',
     'Túi bogu và shinai': 'Bogu and shinai bags',
-    'Tenugui, tsuba và đồ bảo hộ': 'Tenugui, tsuba and protective gear',
+    'Tenugui, tsuba': 'Tenugui, tsuba',
     'Chọn ảnh bìa': 'Choose cover image',
     'Sản phẩm sẽ hiện tại đây khi shop nhập hàng.':
       'Products will appear here once the shop adds stock.',
@@ -667,11 +689,16 @@
     'Mọi thương hiệu': 'All brands',
     'Chưa có thương hiệu nào.': 'No brands yet.',
     'Không có sản phẩm phù hợp': 'No matching products',
+    /* Nhánh danh mục: "No products yet in <danh mục>"; nhánh
+       toàn bộ tách chuỗi riêng để EN không cụt "...yet in". */
     'Chưa có sản phẩm': 'No products yet in',
-    'Xem tất cả sản phẩm hoặc đọc hướng dẫn chọn size.':
-      'View all products or read the size guides.',
+    'Chưa có sản phẩm nào': 'No products yet',
+    'Xem catalog để chọn trang bị theo nhu cầu tập luyện.':
+      'Browse the catalog to choose gear for your training.',
     'Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.':
       'Try removing filters or changing your search.',
+    'Danh mục bạn tìm không có trong catalog.':
+      'The category you are looking for is not in the catalog.',
     'Xem tất cả sản phẩm': 'View all products',
     'Hết hàng': 'Out of stock', 'Còn hàng': 'In stock',
     'Chi tiết': 'Details', 'Thêm vào giỏ': 'Add to cart',
@@ -886,11 +913,11 @@
     if (n.closest('[data-no-i18n],[data-cat-id],script,style,.lang-toggle,' +
         '.card h3,.card .badge,.card .cat,.card img,.product-photo img,' +
         '.suggest-item img,.product-info h1,' +
-        '#footCats,.suggest-name,.cart-line b,select#coProvince,' +
+        '.suggest-name,.cart-line b,select#coProvince,' +
         'select#pfProvince,select#addrProvince')) return true;
     /* Nav danh mục + bộ lọc danh mục: tên danh mục là dữ liệu,
        chỉ dịch hai mục giao diện cố định. */
-    if (n.closest('#catNav,#filterCats')) {
+    if (n.closest('#filterCats')) {
       var t = (node.textContent || '').trim();
       return ['Tất cả', 'All', 'Chọn size', 'Size guide']
         .indexOf(t) < 0;
@@ -1090,7 +1117,7 @@
     var narrow = window.matchMedia &&
       window.matchMedia('(max-width: 640px)').matches;
     var container = narrow
-      ? document.getElementById('catNav')
+      ? document.querySelector('header.site .head')
       : document.querySelector('.head-actions');
     if (!container) return;
     var btn = document.querySelector('.lang-toggle');
@@ -1483,31 +1510,13 @@
 
   /* ---------- Header / footer dùng chung ---------- */
   function renderChrome() {
-    var nav = el('catNav');
-    if (nav) {
-      var html = '<a href="' + catalogLink('all') + '"' + (page === 'catalog' && state.catalog.cat === 'all' ? ' class="on" aria-current="true"' : '') + '>Tất cả</a>';
-      state.data.categories.forEach(function (c) {
-        var on = page === 'catalog' && state.catalog.cat === c.id;
-        html += '<a href="' + catalogLink(c.id) + '"' + (on ? ' class="on" aria-current="true"' : '') +
-          catAttrs(c) + ' data-cat-title-id="' + esc(c.id) +
-          '" data-cat-title-name="' + esc(c.name) + '" title="' +
-          esc(catDisplayName(c)) + '">' + esc(catDisplayName(c)) + '</a>';
-      });
-      html += '<a href="guide.html"' + (page === 'guide' ? ' class="on" aria-current="page"' : '') + '>Chọn size</a>';
-      nav.innerHTML = html;
-    }
-    var footCats = el('footCats');
-    if (footCats) footCats.innerHTML = state.data.categories.map(function (c) {
-      return '<a href="' + catalogLink(c.id) + '"' + catAttrs(c) + '>' +
-        esc(catDisplayName(c)) + '</a>';
-    }).join('');
     var q = el('q');
-    if (q && page === 'catalog') q.value = state.catalog.q;
+    if (q && page === 'products') q.value = state.catalog.q;
     var searchForm = document.querySelector('form.search');
-    if (searchForm) searchForm.setAttribute('action', catalogLink('all'));
+    if (searchForm) searchForm.setAttribute('action', productsLink('all'));
     initSearchSuggest();
     var bottomCatalog = document.querySelector('.bottom-nav a[data-nav="catalog"]');
-    if (bottomCatalog) bottomCatalog.setAttribute('href', catalogLink('all'));
+    if (bottomCatalog) bottomCatalog.setAttribute('href', catalogLink());
     renderAuth();
     renderCartCount();
     markBottomNav();
@@ -1726,7 +1735,7 @@
       ship: ship, total: afterBundle + ship };
   }
   function cartLinesHtml(editable) {
-    if (!state.cart.length) return '<p>Giỏ hàng trống. <a href="' + catalogLink('all') + '">Xem catalog</a></p>';
+    if (!state.cart.length) return '<p>Giỏ hàng trống. <a href="' + catalogLink() + '">Xem catalog</a></p>';
     return state.cart.map(function (l, i) {
       var p = product(l.id);
       if (!p) return '';
@@ -1841,7 +1850,7 @@
     injectJsonLd('ld-breadcrumb', breadcrumbLd([
       { name: 'Trang chủ', url: location.origin + '/index.html' },
       { name: catDisplayNameById(p.category),
-        url: location.origin + (staticMode ? '/catalog.html?cat=' : '/catalog?cat=') + encodeURIComponent(p.category) },
+        url: location.origin + (staticMode ? '/products.html?cat=' : '/products?cat=') + encodeURIComponent(p.category) },
       { name: p.name, url: location.href }]));
     setMeta('og:title', p.name + ' — KENDOMART');
     setMeta('og:description', p.description || (p.name + ' tại KENDOMART, giá ' + fmt(r.min) + '.'));
@@ -1958,7 +1967,9 @@
     var stock = totalStock(p);
     var out = stock <= 0;
     /* Nhiều variant đang bán: khách phải chọn size ở trang chi tiết,
-       không tự thêm size đầu tiên vào giỏ. Một variant: thêm thẳng. */
+       không tự thêm size đầu tiên vào giỏ. Một variant: thêm thẳng.
+       Đúng một nút hành động: ảnh + tiêu đề đã là link chi tiết
+       chuẩn thương mại điện tử, không thêm nút Chi tiết trùng đích. */
     var multiVariant = activeVariants(p).length > 1;
     var quickAdd = out
       ? '<button class="btn primary" disabled>Thêm vào giỏ</button>'
@@ -1979,8 +1990,7 @@
         ? '<span class="bundle-badge"><span>Combo mua kèm</span>: ' +
           bundleRuleHtml(bundleForProduct(p)[0]) + '</span>' : '') +
       '<span class="stock' + (out ? ' out' : '') + '">' + (out ? 'Hết hàng' : 'Còn ' + stock + ' sản phẩm') + '</span>' +
-      '<div class="row"><a class="btn" href="' + productUrl(p) + '">Chi tiết</a>' +
-      quickAdd + '</div>' +
+      '<div class="row">' + quickAdd + '</div>' +
       '</div></article>';
   }
 
@@ -1992,14 +2002,14 @@
   /* Ảnh thật từng danh mục (nguồn/giấy phép: assets/photos/CREDITS.md).
      bag chưa có ảnh giấy phép rõ: null = nền giấy + kanji mờ. */
   var CAT_PHOTO = { bogu: 'assets/photos/bogu-stand.jpg',
-    uniform: 'assets/photos/hero-duel.jpg',
+    uniform: 'assets/photos/cat-uniform.jpg',
     shinai: 'assets/photos/cat-shinai.jpg',
     bokken: 'assets/photos/cat-bokken.jpg', bag: null,
     goods: 'assets/photos/cat-tenugui.jpg' };
   var CAT_GLYPH = { bogu: '防具', uniform: '道着', shinai: '竹刀',
     bokken: '木刀', bag: '袋', goods: '手拭い' };
-  var CAT_DESC = { bogu: 'Giáp tập và thi đấu', uniform: 'Kendogi và hakama', shinai: 'Shinai tre, nhiều size',
-    bokken: 'Kiếm gỗ tập kata', bag: 'Túi bogu và shinai', goods: 'Tenugui, tsuba và đồ bảo hộ' };
+  var CAT_DESC = { bogu: 'Giáp tập, thi đấu', uniform: 'Kendogi và hakama', shinai: 'Shinai tre',
+    bokken: 'Kiếm gỗ tập kata', bag: 'Túi bogu và shinai', goods: 'Tenugui, tsuba' };
   function initHome() {
     /* Trang chủ một màn hình: header + hero + CTA, không phần
        nào dưới hero. Chọn theo trang bị/nổi bật/guide/trust
@@ -2015,7 +2025,7 @@
         ? CAT_PHOTO[c.id] : null;
       var cls = 'cat-tile cat-tile--' +
         String(c.id).replace(/[^a-z0-9-]/gi, '') + (photo ? '' : ' cat-tile--text');
-      return '<a class="' + cls + '" href="' + catalogLink(c.id) + '">' +
+      return '<a class="' + cls + '" href="' + productsLink(c.id) + '">' +
         '<span class="tile-media">' +
         (photo
           ? '<img src="' + photo + '" alt="" loading="lazy" decoding="async">'
@@ -2214,8 +2224,9 @@
     if (c.price) q.set('price', c.price);
     if (c.inStock) q.set('stock', '1');
     if (c.sort && c.sort !== 'featured') q.set('sort', c.sort);
+    if (c.pageNo && c.pageNo > 1) q.set('page', c.pageNo);
     var s = q.toString();
-    return (staticMode ? 'catalog.html' : '/catalog') + (s ? '?' + s : '');
+    return (staticMode ? 'products.html' : '/products') + (s ? '?' + s : '');
   }
   function catalogCategory() {
     if (state.catalog.cat === 'all') return null;
@@ -2252,7 +2263,7 @@
     });
     return list;
   }
-  function initCatalog() {
+  function initProducts() {
     var c = state.catalog;
     var category = catalogCategory();
     var unknownCat = c.cat !== 'all' && !category;
@@ -2288,7 +2299,11 @@
     }
     var crumb = el('catalogCrumb');
     if (crumb) {
-      crumb.textContent = unknownCat || c.cat === 'all' ? 'Catalog'
+      /* Crumb khớp H1/SSR: unknownCat không được ghi đè thành
+         "Tất cả sản phẩm"; EN qua từ điển (Category not found /
+         All products), danh mục qua data-cat-id như cũ. */
+      crumb.textContent = unknownCat ? 'Danh mục không tồn tại'
+        : c.cat === 'all' ? 'Tất cả sản phẩm'
         : catDisplayName(category);
       if (!unknownCat && c.cat !== 'all') {
         crumb.setAttribute('data-no-i18n', '');
@@ -2311,11 +2326,11 @@
 
     var catBox = el('filterCats');
     if (catBox) {
-      var html = '<a href="' + catalogUrl({ cat: 'all' }) + '"' + (c.cat === 'all' ? ' class="on" aria-current="true"' : '') +
+      var html = '<a href=\"' + catalogUrl({ cat: 'all', pageNo: 1 }) + '"' + (c.cat === 'all' ? ' class="on" aria-current="true"' : '') +
         '><span class="filter-name">Tất cả</span><span class="n">' +
         state.data.products.length + '</span></a>';
       state.data.categories.forEach(function (cat) {
-        html += '<a href="' + catalogUrl({ cat: cat.id }) + '"' + (c.cat === cat.id ? ' class="on" aria-current="true"' : '') +
+        html += '<a href=\"' + catalogUrl({ cat: cat.id, pageNo: 1 }) + '"' + (c.cat === cat.id ? ' class="on" aria-current="true"' : '') +
           ' data-cat-title-id="' + esc(cat.id) + '" data-cat-title-name="' +
           esc(cat.name) + '" title="' + esc(catDisplayName(cat)) +
           '"><span class="filter-name"' + catAttrs(cat) + '>' +
@@ -2336,11 +2351,11 @@
         (brandBox.closest ? brandBox.closest('.filter-group') : null);
       if (brandGroup) brandGroup.classList.toggle('hidden', !brands.length);
       brandBox.innerHTML = brands.length
-        ? '<a href="' + catalogUrl({ brand: '' }) + '"' + (!c.brand ? ' class="on"' : '') +
+        ? '<a href=\"' + catalogUrl({ brand: '', pageNo: 1 }) + '"' + (!c.brand ? ' class="on"' : '') +
           '><span class="filter-name">Mọi thương hiệu</span></a>' +
           brands.map(function (b) {
             var n = state.data.products.filter(function (p) { return p.brand === b; }).length;
-            return '<a data-no-i18n href="' + catalogUrl({ brand: b }) + '"' + (c.brand === b ? ' class="on"' : '') +
+            return '<a data-no-i18n href=\"' + catalogUrl({ brand: b, pageNo: 1 }) + '"' + (c.brand === b ? ' class="on"' : '') +
               ' title="' + esc(b) + '"><span class="filter-name">' + esc(b) +
               '</span><span class="n">' + n + '</span></a>';
           }).join('')
@@ -2348,21 +2363,21 @@
     }
     var priceBox = el('filterPrices');
     if (priceBox) priceBox.innerHTML = PRICE_RANGES.map(function (r) {
-      return '<a href="' + catalogUrl({ price: r[0] }) + '"' + (c.price === r[0] ? ' class="on" aria-current="true"' : '') +
+      return '<a href=\"' + catalogUrl({ price: r[0], pageNo: 1 }) + '"' + (c.price === r[0] ? ' class="on" aria-current="true"' : '') +
         '>' + r[1] + '</a>';
     }).join('');
     var stockBox = el('filterStock');
     if (stockBox) {
       stockBox.checked = c.inStock;
       stockBox.addEventListener('change', function () {
-        location.href = catalogUrl({ inStock: stockBox.checked });
+        location.href = catalogUrl({ inStock: stockBox.checked, pageNo: 1 });
       });
     }
     var sort = el('sort');
     if (sort) {
       sort.value = c.sort;
       sort.addEventListener('change', function () {
-        location.href = catalogUrl({ sort: sort.value });
+        location.href = catalogUrl({ sort: sort.value, pageNo: 1 });
       });
     }
     var list = filteredProducts();
@@ -2377,28 +2392,44 @@
         esc(catDisplayName(category)) + '</span>' : '') +
       (c.q ? ' cho “' + esc(c.q) + '”' : '');
     var grid = el('grid'), empty = el('empty');
-    if (grid) grid.innerHTML = list.map(cardHtml).join('');
+    var PER_PAGE = 24;
+    var pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    var pageNo = Math.min(c.pageNo || 1, pageCount);
+    var pageList = list.slice((pageNo - 1) * PER_PAGE, pageNo * PER_PAGE);
+    if (grid) grid.innerHTML = pageList.map(cardHtml).join('');
+    var pager = el('pagination');
+    if (pager) {
+      if (pageCount <= 1) pager.innerHTML = '';
+      else {
+        var links = '';
+        if (pageNo > 1) links += '<a href="' + catalogUrl({ pageNo: pageNo - 1 }) + '">Trang trước</a>';
+        for (var pi = 1; pi <= pageCount; pi++) {
+          links += pi === pageNo
+            ? '<span aria-current="page">' + pi + '</span>'
+            : '<a href="' + catalogUrl({ pageNo: pi }) + '">' + pi + '</a>';
+        }
+        if (pageNo < pageCount) links += '<a href="' + catalogUrl({ pageNo: pageNo + 1 }) + '">Trang sau</a>';
+        pager.innerHTML = links;
+      }
+    }
     if (empty) {
       empty.classList.toggle('hidden', list.length > 0);
       if (!list.length) empty.innerHTML = unknownCat
-        ? '<b>Danh mục không tồn tại</b>Danh mục bạn tìm không có trong catalog. <a href="' + catalogLink('all') + '">Xem tất cả sản phẩm</a>.'
+        ? '<b>Danh mục không tồn tại</b>Danh mục bạn tìm không có trong catalog. <a href="' + productsLink('all') + '">Xem tất cả sản phẩm</a>.'
         : category && catCount(category.id) === 0
         ? '<div class="empty-main"><b><span>Chưa có sản phẩm</span> ' +
           '<span data-no-i18n' + catAttrs(category) + '>' +
           esc(catDisplayName(category)) + '</span></b>' +
-          '<p>Xem tất cả sản phẩm hoặc đọc hướng dẫn chọn size.</p></div>' +
-          '<nav class="empty-links" aria-label="Hướng dẫn chọn size">' +
-          '<a href="' + catalogLink('all') + '">Xem tất cả sản phẩm</a>' +
-          '<a href="guide.html">Hướng dẫn chọn size</a></nav>'
+          '<p>Xem catalog để chọn trang bị theo nhu cầu tập luyện.</p></div>' +
+          '<nav class="empty-links" aria-label="Xem catalog">' +
+          '<a href="' + catalogLink() + '">Xem catalog</a></nav>'
         : state.data.products.length
         ? '<b>Không có sản phẩm phù hợp</b>Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.'
-        : '<div class="empty-main"><b>Chưa có sản phẩm</b>' +
+        : '<div class="empty-main"><b>Chưa có sản phẩm nào</b>' +
           '<p>Sản phẩm sẽ hiện tại đây khi shop nhập hàng.</p></div>' +
-          '<nav class="empty-links" aria-label="Hướng dẫn chọn size">' +
-          '<a href="guide.html">Hướng dẫn chọn size</a>' +
-          '<a href="track.html">Tra đơn hàng</a></nav>';
+          '<nav class="empty-links" aria-label="Xem catalog">' +
+          '<a href="' + catalogLink() + '">Xem catalog</a></nav>';
     }
-    initShopSections();
     var toggle = el('filterToggle'), panel = el('filters'), scrim = el('filterScrim');
     function closeFilters() {
       if (panel) panel.classList.remove('open');
@@ -2459,14 +2490,14 @@
       })[0];
     if (!p) {
       box.innerHTML = '<div class="empty-catalog"><b>Không tìm thấy sản phẩm</b>' +
-        'Sản phẩm có thể đã ngừng bán. <a href="' + catalogLink('all') + '">Quay lại catalog</a></div>';
+        'Sản phẩm có thể đã ngừng bán. <a href="' + catalogLink() + '">Quay lại catalog</a></div>';
       return;
     }
     document.title = p.name + ' — KENDOMART';
     recordRecent(p.id);
     var crumb = el('productCrumb');
     if (crumb) crumb.innerHTML = '<a href="index.html">Trang chủ</a> / ' +
-      '<a data-no-i18n' + catAttrsById(p.category) + ' href="' + catalogLink(p.category) + '">' + esc(catDisplayNameById(p.category)) +
+      '<a data-no-i18n' + catAttrsById(p.category) + ' href="' + productsLink(p.category) + '">' + esc(catDisplayNameById(p.category)) +
       '</a> / ' + esc(p.name);
     productSeo(p);
     var vs = activeVariants(p);
@@ -2948,7 +2979,7 @@
     }
     if (!state.cart.length) {
       var msg = el('checkoutMsg');
-      if (msg) { msg.className = 'msg err'; msg.innerHTML = 'Giỏ hàng trống. <a href="' + catalogLink('all') + '">Chọn sản phẩm trước</a>.'; }
+      if (msg) { msg.className = 'msg err'; msg.innerHTML = 'Giỏ hàng trống. <a href="' + catalogLink() + '">Chọn sản phẩm trước</a>.'; }
       var btn = el('checkoutBtn');
       if (btn) btn.disabled = true;
     }
@@ -3304,7 +3335,7 @@
       if (!state.wishlistItems.length) {
         box.innerHTML = '<p>Chưa có sản phẩm yêu thích nào. Bấm nút tim ' +
           'trên thẻ sản phẩm để lưu lại tại đây. <a href="' +
-          catalogLink('all') + '">Xem catalog</a></p>';
+          catalogLink() + '">Xem catalog</a></p>';
         return;
       }
       var inactive = state.wishlistItems.filter(function (i) {
@@ -3349,7 +3380,7 @@
     if (el('pfAddress')) el('pfAddress').value = state.user.address || '';
     call('myOrders', state.sessionToken).then(function (list) {
       if (el('account-orders')) el('account-orders').innerHTML =
-        list.length ? list.map(orderHtml).join('') : '<p>Chưa có đơn nào. <a href="' + catalogLink('all') + '">Xem catalog</a></p>';
+        list.length ? list.map(orderHtml).join('') : '<p>Chưa có đơn nào. <a href="' + catalogLink() + '">Xem catalog</a></p>';
     }).catch(function (e) {
       if (el('account-orders')) el('account-orders').textContent = e.message;
     });
@@ -5723,7 +5754,8 @@
     initReveal();
     switch (page) {
       case 'home': initHome(); break;
-      case 'catalog': initCatalog(); break;
+      case 'catalog': initShopSections(); break;
+      case 'products': initProducts(); break;
       case 'product': initProduct(); break;
       case 'cart': renderCartPage(); break;
       case 'checkout': initCheckout(); break;

@@ -294,11 +294,9 @@ nav.cats a.on{color:var(--aka);box-shadow:inset 0 -2px 0 var(--aka)}
 footer.site{background:var(--aizome-deep);color:var(--on-dark);
   margin-top:80px}
 footer.site .cols{display:grid;
-  grid-template-columns:1.3fr .8fr 1fr 1.1fr;
+  grid-template-columns:1.3fr 1fr 1.1fr;
   gap:48px;padding-block:64px 48px}
-/* Danh mục một cột cùng pitch 44px với cột Hỗ trợ, không dàn
-   2 cột con lệch nhịp. */
-#footCats{display:block}
+/* Footer 3 cột: thương hiệu / Hỗ trợ / Liên hệ. */
 footer.site .cols>div:first-child p{margin:0}
 footer.site .brand{display:block;font-family:var(--display);font-size:40px;
   font-weight:600;letter-spacing:.14em;color:var(--washi);line-height:1;
@@ -836,6 +834,16 @@ nav.cats a{flex:1 1 0;min-width:0;overflow:hidden;
   body[data-page="cart"] .bottom-nav a[data-nav="cart"],
   body[data-page="track"] .bottom-nav a[data-nav="track"]{
     color:var(--ink);box-shadow:inset 0 2px 0 var(--aka)}
+  /* Mobile trang có bottom-nav: bottom-nav là điều hướng chính,
+     ẩn nút header trùng đích (giỏ/đăng nhập/tra đơn) để một màn
+     hình một nút mỗi tính năng. Chỉ ẩn đúng link đăng nhập,
+     không ẩn #authArea (đã đăng nhập còn tên tài khoản/quản trị);
+     desktop giữ header, bottom-nav ẩn như cũ; footer cuối trang
+     không tính cùng màn hình, giữ nguyên. */
+  body:has(.bottom-nav) .head-actions a[href$="cart.html"],
+  body:has(.bottom-nav) .head-actions a[href$="login.html"],
+  body:has(.bottom-nav) .head-actions a[href$="track.html"]{
+    display:none}
   .sheet{padding:32px 24px}
   .modal{padding:24px 16px}
   .consent-banner{bottom:80px;left:16px;right:16px}
@@ -1085,3 +1093,30 @@ body[data-page="catalog"] .trust b{color:var(--bogu-deep)}
   .hero-copy{padding-block:24px 64px}
   .hero-copy p{margin:12px 0 20px}
 }
+
+/* Đợt gọn mặt tiền 26/12/2026: bỏ hàng nav danh mục mọi trang;
+   nút ngôn ngữ mobile (<=640px) nằm cạnh ô tìm kiếm hàng 2
+   header, ô 44px cố định nên VI<->EN không nhảy layout. */
+@media (max-width:640px){
+  .head:has(>.lang-toggle){grid-template-columns:140px minmax(0,1fr) 44px}
+  .head:has(>.lang-toggle) .head-actions{grid-column:2/4}
+  .head:has(>.lang-toggle) .search{grid-column:1/3;grid-row:2}
+  .head>.lang-toggle{grid-column:3;grid-row:2;justify-self:end;
+    flex:0 0 44px;width:44px;min-width:44px;min-height:44px}
+}
+@media (max-width:480px){
+  .head:has(>.lang-toggle){grid-template-columns:118px minmax(0,1fr) 44px}
+}
+
+/* Trang danh sách riêng /products (tách khỏi catalog 26/12/2026):
+   cùng khung tiêu đề catalog, breadcrumb quay lại catalog,
+   phân trang một hàng khóa chiều cao. */
+body[data-page="products"] .page{padding-top:48px}
+body[data-page="products"] .page>h1{font-size:clamp(36px,3.6vw,52px)}
+.pagination{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  margin-top:40px;min-height:44px}
+.pagination a,.pagination span{display:inline-flex;align-items:center;
+  justify-content:center;min-width:44px;min-height:44px;padding:0 12px;
+  border:1px solid var(--line-strong);color:var(--ink)}
+.pagination span[aria-current="page"]{background:var(--aizome);color:var(--washi)}
+@media (max-width:820px){body[data-page="products"] .page{padding-top:32px}}

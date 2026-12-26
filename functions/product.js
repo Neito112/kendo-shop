@@ -104,7 +104,7 @@ export async function onRequestGet(context) {
     '<main class="wrap page" id="main" tabindex="-1">' +
     '<p class="crumbs" id="productCrumb"><a href="/index.html">Trang chủ</a> / ' +
     '<a data-no-i18n' + catAttrsById(categories, p.category) +
-    ' href="/catalog?cat=' + encodeURIComponent(p.category || '') + '">' +
+    ' href="/products?cat=' + encodeURIComponent(p.category || '') + '">' +
     esc(catName(categories, p.category)) + '</a> / ' + esc(p.name) + '</p>' +
     '<div id="productDetail">' +
     '<div class="product-layout"><div class="product-photo">' +
@@ -139,7 +139,7 @@ export async function onRequestGet(context) {
     jsonLdBlocks: [productLd, organizationLd(origin), breadcrumbLd([
       { name: 'Trang chủ', url: origin + '/index.html' },
       { name: catName(categories, p.category),
-        url: origin + '/catalog?cat=' + encodeURIComponent(p.category || '') },
+        url: origin + '/products?cat=' + encodeURIComponent(p.category || '') },
       { name: p.name, url: canonical },
     ])],
   }));
