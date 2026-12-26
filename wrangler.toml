@@ -1,0 +1,44 @@
+name = "kendo-shop"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-25"
+
+# Chạy local: npx wrangler pages dev .
+# database_id lấy sau khi tạo D1: npx wrangler d1 create kendo-shop-db
+[[d1_databases]]
+binding = "DB"
+database_name = "kendo-shop-db"
+database_id = "322e90ed-714b-47e7-b34a-7ffe41a31f82"
+
+# Upload ảnh admin (giai đoạn 3): tạo bucket R2 trước
+# (npx wrangler r2 bucket create kendo-shop-images), bật public access
+# hoặc gắn custom domain cho bucket, rồi bỏ comment hai khối dưới và
+# điền URL công khai thật. Chưa gắn binding IMAGES thì API upload trả
+# 501 "Chưa cấu hình R2", không bịa URL. Trên Cloudflare Dashboard:
+# Pages project > Settings > Bindings > R2 bucket, variable name
+# IMAGES (cả Production và Preview); biến IMAGES_PUBLIC_BASE_URL ở
+# Settings > Variables and secrets.
+# [[r2_buckets]]
+# binding = "IMAGES"
+# bucket_name = "kendo-shop-images"
+#
+# [vars]
+# IMAGES_PUBLIC_BASE_URL = "https://images.example.com"
+
+# Rate limit lấy IP từ CF-Connecting-IP. Chỉ khi shop đứng sau proxy
+# tin cậy tự ghi đè X-Forwarded-For mới đặt thêm biến dưới đây
+# (Settings > Variables and secrets), mặc định không tin XFF:
+# [vars]
+# TRUST_X_FORWARDED_FOR = "true"
+
+# Cron hết hạn đơn (giai đoạn 4): đặt secret CRON_SECRET trên
+# Cloudflare Pages (Settings > Variables and secrets > Secret) và
+# cùng giá trị trên Worker cron riêng gọi POST
+# /api/admin/orders/expire-unpaid kèm header X-Cron-Secret.
+# KHÔNG ghi giá trị secret vào repo/wrangler.toml. Xem README mục
+# giai đoạn 4.
+
+# Giai đoạn 5 (xem README): đặt trên Cloudflare Pages > Settings >
+# Variables and secrets, KHÔNG ghi giá trị secret vào repo:
+# - PAYMENT_WEBHOOK_SECRET (Secret): bật webhook thanh toán generic.
+# - RESEND_API_KEY (Secret) + MAIL_FROM (Variable): gửi mail Resend.
+# - SITE_URL (Variable, tùy chọn): gốc URL cho link trong mail.

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài khoản của tôi — MENKOTE</title>
+<meta name="description" content="Tài khoản MENKOTE: đơn hàng của tôi và hồ sơ giao hàng.">
+<meta name="theme-color" content="#141f33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="config.js"></script>
+<link rel="preload" as="style" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="account">
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<div class="topbar"><div class="wrap">
+  <span id="shipNote">Trang bị kendo chính hãng</span>
+  <span id="demoNote" class="hidden">Bản xem trước giao diện</span>
+  <a href="track.html">Tra đơn hàng</a>
+</div></div>
+<header class="site">
+  <div class="wrap head">
+    <a class="logo" href="index.html">MENKOTE<b>.</b></a>
+    <form class="search" action="catalog.html" method="get" role="search">
+      <input id="q" name="q" type="search" placeholder="Tìm bogu, shinai, hakama..." aria-label="Tìm sản phẩm">
+      <button type="submit">Tìm</button>
+    </form>
+    <div class="head-actions">
+      <a class="btn hide-mobile" href="track.html">Tra đơn</a>
+      <span id="authArea"><a class="btn indigo" href="login.html">Đăng nhập</a></span>
+      <a class="btn primary" href="cart.html"><span class="cart-label-long">Giỏ hàng</span><span class="cart-label-short">Giỏ</span> (<span class="cart-count">0</span>)</a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Danh mục sản phẩm"><div class="wrap" id="catNav"></div></nav>
+</header>
+<main class="wrap page" id="main" tabindex="-1">
+  <p class="crumbs"><a href="index.html">Trang chủ</a> / Tài khoản</p>
+  <h1>Tài khoản của tôi</h1>
+  <p id="accountInfo"></p>
+  <div id="verifyBanner" class="panel-box hidden u-mb24"></div>
+  <div class="tabs">
+    <button class="on" type="button" aria-pressed="true" data-action="accountTab" data-arg="orders">Đơn của tôi</button>
+    <button type="button" aria-pressed="false" data-action="accountTab" data-arg="wishlist">Yêu thích</button>
+    <button type="button" aria-pressed="false" data-action="accountTab" data-arg="profile">Hồ sơ giao hàng</button>
+    <button type="button" aria-pressed="false" data-action="accountTab" data-arg="addresses">Địa chỉ đã lưu</button>
+    <button type="button" aria-pressed="false" data-action="accountTab" data-arg="loyalty">Điểm thưởng</button>
+    <button type="button" aria-pressed="false" data-action="accountTab" data-arg="referral">Giới thiệu bạn</button>
+  </div>
+  <div id="account-orders"><p>Đang tải đơn hàng...</p></div>
+  <div id="account-wishlist" class="hidden"><p>Đang tải danh sách yêu thích...</p></div>
+  <div id="account-loyalty" class="hidden"><p>Đang tải điểm thưởng...</p></div>
+  <div id="account-referral" class="hidden"><p>Đang tải...</p></div>
+  <div id="account-profile" class="hidden u-max520">
+    <label for="pfName">Họ tên</label><input class="field" id="pfName" autocomplete="name">
+    <label for="pfPhone">Số điện thoại</label><input class="field" id="pfPhone" autocomplete="tel">
+    <label for="pfAddress">Địa chỉ giao hàng</label><textarea class="field" id="pfAddress"></textarea>
+    <p class="u-mt24"><button class="btn indigo" type="button" data-action="saveProfile">Lưu hồ sơ</button>
+    <button class="btn" type="button" data-action="doLogout">Đăng xuất</button></p>
+    <div class="msg" id="profileMsg" aria-live="polite"></div>
+  </div>
+  <div id="account-addresses" class="hidden u-max640">
+    <div id="addressList"><p>Đang tải địa chỉ...</p></div>
+    <h3 id="addressFormTitle">Thêm địa chỉ</h3>
+    <input type="hidden" id="adId">
+    <label for="adLabel">Nhãn (Nhà, Công ty...)</label><input class="field" id="adLabel">
+    <label for="adName">Họ tên *</label><input class="field" id="adName" autocomplete="name">
+    <label for="adPhone">Số điện thoại *</label><input class="field" id="adPhone" autocomplete="tel">
+    <label for="adProvince">Tỉnh/thành phố</label><select class="field" id="adProvince"></select>
+    <label for="adDistrict">Quận/huyện (nhập tay)</label><input class="field" id="adDistrict">
+    <label for="adWard">Phường/xã (nhập tay)</label><input class="field" id="adWard">
+    <label for="adAddress">Địa chỉ cụ thể (số nhà, đường) *</label><textarea class="field" id="adAddress"></textarea>
+    <label class="check"><input type="checkbox" id="adDefault"> Đặt làm địa chỉ mặc định</label>
+    <p class="u-mt24"><button class="btn indigo" type="button" data-action="saveAddress">Lưu địa chỉ</button>
+    <button class="btn" type="button" data-action="resetAddressForm">Nhập địa chỉ mới</button></p>
+    <div class="msg" id="addressMsg" aria-live="polite"></div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <span class="brand">MENKOTE<b>.</b></span>
+      <p>Trang bị kendo: bogu, đồng phục, shinai, bokken và phụ kiện, chọn theo cấp độ tập luyện.</p>
+    </div>
+    <div><h3>Danh mục</h3><div id="footCats"></div></div>
+    <div><h3>Hỗ trợ</h3>
+      <a href="guide.html">Hướng dẫn chọn size</a>
+      <a href="track.html">Tra đơn hàng</a>
+      <a href="account.html">Tài khoản của tôi</a>
+      <a href="cart.html">Giỏ hàng</a>
+    </div>
+    <div><h3>Liên hệ</h3>
+      <p>Thông tin liên hệ và địa chỉ cửa hàng sẽ được cập nhật khi mở bán.</p>
+      <a href="login.html">Đăng nhập / Đăng ký</a>
+    </div>
+  </div>
+  <div class="wrap base"><span>© MENKOTE</span></div>
+</footer>
+<nav class="bottom-nav" aria-label="Điều hướng chính">
+  <a href="index.html" data-nav="home">Trang chủ</a>
+  <a href="catalog.html" data-nav="catalog">Catalog</a>
+  <a href="cart.html" data-nav="cart">Giỏ hàng</a>
+  <a href="track.html" data-nav="track">Tra đơn</a>
+</nav>
+<script src="assets/provinces.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

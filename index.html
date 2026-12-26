@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang bị kendo — MENKOTE</title>
+<meta name="description" content="MENKOTE — bogu, đồng phục, shinai, bokken và phụ kiện kendo chọn theo cấp độ tập luyện.">
+<meta property="og:title" content="Trang bị kendo — MENKOTE">
+<meta property="og:description" content="MENKOTE — bogu, đồng phục, shinai, bokken và phụ kiện kendo chọn theo cấp độ tập luyện.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kendo-shop.pages.dev/assets/photos/hero-duel.jpg">
+<meta name="theme-color" content="#141f33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="config.js"></script>
+<link rel="preload" as="style" href="assets/app.css">
+<link rel="preload" as="image" href="assets/photos/hero-duel.jpg" fetchpriority="high">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<div class="topbar"><div class="wrap">
+  <span id="shipNote">Trang bị kendo chính hãng</span>
+  <span id="demoNote" class="hidden">Bản xem trước giao diện</span>
+  <a href="track.html">Tra đơn hàng</a>
+</div></div>
+<header class="site">
+  <div class="wrap head">
+    <a class="logo" href="index.html">MENKOTE<b>.</b></a>
+    <form class="search" action="catalog.html" method="get" role="search">
+      <input id="q" name="q" type="search" placeholder="Tìm bogu, shinai, hakama..." aria-label="Tìm sản phẩm">
+      <button type="submit">Tìm</button>
+    </form>
+    <div class="head-actions">
+      <a class="btn hide-mobile" href="track.html">Tra đơn</a>
+      <span id="authArea"><a class="btn indigo" href="login.html">Đăng nhập</a></span>
+      <a class="btn primary" href="cart.html"><span class="cart-label-long">Giỏ hàng</span><span class="cart-label-short">Giỏ</span> (<span class="cart-count">0</span>)</a>
+    </div>
+  </div>
+  <nav class="cats" aria-label="Danh mục sản phẩm"><div class="wrap" id="catNav"></div></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <!-- Ba slide: đối đầu ngoài sân -> kote giơ cao -> men cận
+         nghiêng. Slide 2-3 eager + fetchpriority
+         thấp (không lazy): ảnh lazy chưa tải khiến slide đầu hiện
+         xuyên qua, trông như carousel không đổi; ưu tiên thấp để
+         không tranh băng thông với ảnh LCP đầu tiên. -->
+    <div class="slides" aria-hidden="true">
+      <img class="slide--duel" src="assets/photos/hero-duel.jpg" alt="" fetchpriority="high" decoding="async">
+      <img class="slide--strike" src="assets/photos/men-strike.jpg" alt="" loading="eager" fetchpriority="low" decoding="async">
+      <img class="slide--close" src="assets/photos/men-close.jpg" alt="" loading="eager" fetchpriority="low" decoding="async">
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="hero-controls">
+      <div class="dots" role="group" aria-label="Chọn ảnh bìa"></div>
+      <button type="button" class="hero-pause" aria-pressed="false">Tạm dừng ảnh bìa</button>
+    </div>
+    <div class="wrap"><div class="hero-copy">
+      <h1>Trang bị cho một <em>đòn</em> quyết định</h1>
+      <p>Bogu, đồng phục, shinai, bokken và phụ kiện theo cấp độ tập.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="catalog.html">Mua sắm ngay</a>
+        <a class="btn ghost" href="catalog.html?cat=bogu">Xem bộ bogu</a>
+      </div>
+    </div></div>
+  </section>
+  <section class="wrap section sec-cats reveal">
+    <h2>Chọn theo trang bị</h2>
+    <p class="lead">Từ buổi tập đầu tiên tới ngày thi đấu: mỗi danh mục một chuẩn riêng về chất liệu, trọng lượng và độ bền.</p>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+  <section class="wrap section sec-featured reveal" id="featuredSection">
+    <h2>Sản phẩm nổi bật</h2>
+    <p class="lead">Hàng đang có sẵn tại shop, giá và tồn kho cập nhật trực tiếp.</p>
+    <div class="grid grid--featured" id="featuredGrid"></div>
+    <p class="u-mt24"><a class="btn indigo" href="catalog.html">Xem toàn bộ catalog</a></p>
+  </section>
+  <section class="wrap section sec-recent reveal hidden" id="recentSection">
+    <h2>Xem gần đây</h2>
+    <p class="lead">Sản phẩm bạn vừa xem trên thiết bị này.</p>
+    <div class="grid" id="recentGrid"></div>
+  </section>
+  <section class="wrap section sec-guide reveal">
+    <div class="guide-layout">
+      <div class="guide-head">
+        <h2>Chọn đúng trang bị, tập đúng kỹ thuật</h2>
+        <p class="lead">Bogu quá nặng làm chậm đòn men, shinai sai cân bằng phá cổ tay. Đọc hướng dẫn trước khi đặt để chọn đúng size ngay lần đầu.</p>
+      </div>
+      <div class="guide-strip">
+        <a href="guide.html#bogu"><b>Đo bogu</b><span>Cách đo men, kote, do và tare theo cơ thể.</span></a>
+        <a href="guide.html#shinai"><b>Bảng size shinai</b><span>Size 28–39 theo tuổi, chiều dài và cân nặng tối thiểu.</span></a>
+        <a href="guide.html#uniform"><b>Size đồng phục</b><span>Kendogi theo chiều cao, hakama đo từ eo tới mắt cá.</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap trust"><div class="row">
+    <div><b>Giao hàng toàn quốc</b><span>Phí giao hiển thị rõ trước khi đặt</span></div>
+    <div><b>Thanh toán linh hoạt</b><span>COD hoặc chuyển khoản ngân hàng</span></div>
+    <div><b>Tra đơn không cần tài khoản</b><span>Chỉ cần mã đơn và số điện thoại</span></div>
+    <div><b>Tư vấn chọn size</b><span>Theo chiều cao và cấp độ tập luyện</span></div>
+  </div></div>
+</main>
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <span class="brand">MENKOTE<b>.</b></span>
+      <p>Trang bị kendo: bogu, đồng phục, shinai, bokken và phụ kiện, chọn theo cấp độ tập luyện.</p>
+    </div>
+    <div><h3>Danh mục</h3><div id="footCats"></div></div>
+    <div><h3>Hỗ trợ</h3>
+      <a href="guide.html">Hướng dẫn chọn size</a>
+      <a href="track.html">Tra đơn hàng</a>
+      <a href="account.html">Tài khoản của tôi</a>
+      <a href="cart.html">Giỏ hàng</a>
+    </div>
+    <div><h3>Liên hệ</h3>
+      <p>Thông tin liên hệ và địa chỉ cửa hàng sẽ được cập nhật khi mở bán.</p>
+      <a href="login.html">Đăng nhập / Đăng ký</a>
+    </div>
+  </div>
+  <div class="wrap base"><span>© MENKOTE</span></div>
+</footer>
+<nav class="bottom-nav" aria-label="Điều hướng chính">
+  <a href="index.html" data-nav="home">Trang chủ</a>
+  <a href="catalog.html" data-nav="catalog">Catalog</a>
+  <a href="cart.html" data-nav="cart">Giỏ hàng</a>
+  <a href="track.html" data-nav="track">Tra đơn</a>
+</nav>
+<script src="assets/app.js"></script>
+</body>
+</html>
