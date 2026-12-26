@@ -172,6 +172,17 @@ export async function loadShop(env) {
     return { ...p, slug: slugs[idx], image_url: safeImageUrl(p.image_url), variants };
   });
   attachFlash(products, await loadFlashSales(env));
+  /* Lượt mua thật (order_items, đơn không hủy) cho hàng Mua
+     nhiều ở SSR catalog; DB cũ thiếu bảng thì sold_qty=0. */
+  try {
+    const sold = await env.DB.prepare(
+      `SELECT oi.product_id AS product_id, COALESCE(SUM(oi.qty),0) AS qty
+       FROM order_items oi JOIN orders o ON o.code=oi.order_code
+       WHERE o.order_status<>'cancelled'
+       GROUP BY oi.product_id`).all();
+    const byId = new Map(sold.results.map((r) => [r.product_id, Number(r.qty) || 0]));
+    for (const p of products) p.sold_qty = byId.get(p.id) || 0;
+  } catch { for (const p of products) p.sold_qty = 0; }
   return { categories: cats.results, products };
 }
 
@@ -321,10 +332,42 @@ export function cardHtml(origin, categories, p) {
     '</div></article>';
 }
 
+
+/* Tile Danh mục SSR: bản sao đồng bộ CAT_PHOTO/CAT_GLYPH/CAT_DESC
+   trong assets/app.js (initShopSections ghi đè khi hydrate kèm số
+   sản phẩm thật). SSR ghi sẵn để #catGrid không rỗng khi JS lỗi/
+   crawler không chạy JS; bag chưa có ảnh giấy phép rõ nên nền
+   giấy + kanji mờ. Nguồn/giấy phép: assets/photos/CREDITS.md. */
+const CAT_TILE = {
+  bogu: ['/assets/photos/bogu-stand.jpg', '防具', 'Giáp tập và thi đấu'],
+  uniform: ['/assets/photos/hero-duel.jpg', '道着', 'Kendogi và hakama'],
+  shinai: ['/assets/photos/cat-shinai.jpg', '竹刀', 'Shinai tre, nhiều size'],
+  bokken: ['/assets/photos/cat-bokken.jpg', '木刀', 'Kiếm gỗ tập kata'],
+  bag: [null, '袋', 'Túi bogu và shinai'],
+  goods: ['/assets/photos/cat-tenugui.jpg', '手拭い', 'Tenugui, tsuba và đồ bảo hộ'],
+};
+export function catTilesHtml(categories, products) {
+  return (categories || []).map((c) => {
+    const tile = CAT_TILE[c.id] || [null, '剣道', ''];
+    const photo = tile[0];
+    const cls = 'cat-tile cat-tile--' +
+      String(c.id).replace(/[^a-z0-9-]/gi, '') + (photo ? '' : ' cat-tile--text');
+    const n = countInCategory(products || [], categories, c.id);
+    return '<a class="' + cls + '" href="/catalog?cat=' +
+      encodeURIComponent(c.id) + '">' +
+      '<span class="tile-media">' +
+      (photo ? '<img src="' + photo + '" alt="" loading="lazy" decoding="async">' : '') +
+      '<span class="tile-kanji" aria-hidden="true">' + esc(tile[1]) +
+      '</span></span><span class="meta"><b data-no-i18n' + catAttrs(c) + '>' +
+      esc(c.name) + '</b><span>' + esc(tile[2]) + '</span>' +
+      '<span class="cat-count">' + n + ' sản phẩm</span></span></a>';
+  }).join('');
+}
+
 /* Khung trang giống catalog.html/product.html tĩnh (cùng id để
    assets/app.js hydrate), head chứa meta/OG/canonical/JSON-LD SSR. */
 export function pageShell({ origin, page, title, description, canonical,
-  ogType, ogImage, jsonLdBlocks, noindex, categories, mainHtml }) {
+  ogType, ogImage, jsonLdBlocks, noindex, categories, mainHtml, activeCat }) {
   const image = absolute(origin, ogImage) ||
     origin + '/assets/photos/hero-duel.jpg';
   const head = [
@@ -349,21 +392,20 @@ export function pageShell({ origin, page, title, description, canonical,
     '<link rel="preload" as="style" href="/assets/app.css">',
     '<link rel="stylesheet" href="/assets/app.css">',
   ].join('\n');
-  const catLinks = ['<a href="/catalog">Tất cả</a>']
+  const catLinks = ['<a href="/catalog"' +
+      (activeCat === 'all' ? ' class="on" aria-current="true"' : '') +
+      '>Tất cả</a>']
     .concat((categories || []).map((c) =>
       '<a href="/catalog?cat=' + encodeURIComponent(c.id) + '"' +
+      (activeCat === c.id ? ' class="on" aria-current="true"' : '') +
       catAttrs(c) + catTitleAttrs(c) + '>' + esc(c.name) + '</a>'))
-    .concat(['<a href="/guide.html">Hướng dẫn chọn size</a>']).join('');
+    .concat(['<a href="/guide.html">Chọn size</a>']).join('');
   const footCats = (categories || []).map((c) =>
     '<a href="/catalog?cat=' + encodeURIComponent(c.id) + '"' +
     catAttrs(c) + '>' + esc(c.name) + '</a>').join('');
   return '<!DOCTYPE html>\n<html lang="vi">\n<head>\n' + head + '\n</head>\n' +
     '<body data-page="' + esc(page) + '">\n' +
     '<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>\n' +
-    '<div class="topbar"><div class="wrap">' +
-    '<span id="shipNote">Trang bị kendo chính hãng</span>' +
-    '<span id="demoNote" class="hidden">Bản xem trước giao diện</span>' +
-    '<a href="/track.html">Tra đơn hàng</a></div></div>\n' +
     '<header class="site"><div class="wrap head">' +
     '<a class="logo" href="/index.html" aria-label="KENDOMART — Trang chủ"><img class="logo-img" src="/assets/logo-kendomart.svg" alt="KENDOMART" width="196" height="43"></a>' +
     '<form class="search" action="/catalog" method="get" role="search">' +

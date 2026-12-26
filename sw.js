@@ -13,12 +13,13 @@
    Đổi CACHE_VERSION mỗi lần đổi danh sách precache/chiến lược. */
 'use strict';
 
-/* v9-5: thương hiệu KENDOMART (logo/favicon mới) — bump để
-   khách cũ bỏ precache MENKOTE ngay lần tải sau deploy.
+/* v9-6: bỏ thanh trên cùng, trang chủ một màn hình hero,
+   danh mục chuyển sang catalog — bump bỏ precache cũ.
+   v9-5: thương hiệu KENDOMART (logo/favicon mới).
    v9-4: app.js sửa tab title song ngữ (catalog/reset/verify/...);
    bump version để khách cũ bỏ precache app.js cũ ngay lần tải sau
    deploy, không kẹt bản cũ thêm một lượt stale-while-revalidate. */
-var CACHE_VERSION = 'menkote-v9-5';
+var CACHE_VERSION = 'menkote-v9-6';
 var STATIC_CACHE = CACHE_VERSION + '-static';
 var PAGE_CACHE = CACHE_VERSION + '-pages';
 

@@ -2027,3 +2027,16 @@ từng bộ qua server=demo, trộn hệ/+84/IP/ngày hỏng/tên guest,
 perf dãy Nd dài <1ms), `node --check` 50 file JS/MJS sạch.
 Vẫn **chưa push/deploy/áp migration9 live/secret**; chờ kiểm
 độc lập vòng 15.
+
+## Nguồn ảnh tile Danh mục
+
+Chi tiết từng ảnh (tác giả, URL file, tên giấy phép, nghĩa vụ ghi
+công) tại `assets/photos/CREDITS.md`: bogu/đồng phục/hero là ảnh
+Pexels sẵn có (Pexels License, không bắt buộc ghi công; nợ hồ sơ
+tác giả/URL trang ảnh cụ thể — hồ sơ cũ không ghi, không bịa);
+shinai "Shinai.jpg" của Pacifier và tenugui "Tenugui.jpg" của
+Rikaris đều CC BY-SA 3.0 (xác minh Commons API 26/12/2026), ghi
+công trên site tại `guide.html#photo-credits`; bokken CC0 1.0
+Ninosan; túi chưa có ảnh thật giấy phép rõ nên tile nền giấy +
+kanji mờ, khai nợ trong CREDITS.md; đồng phục tạm trùng ảnh hero
+(chưa có ảnh keikogi riêng đúng kendo giấy phép rõ).

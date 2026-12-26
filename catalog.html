@@ -15,11 +15,6 @@
 </head>
 <body data-page="catalog">
 <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
-<div class="topbar"><div class="wrap">
-  <span id="shipNote">Trang bị kendo chính hãng</span>
-  <span id="demoNote" class="hidden">Bản xem trước giao diện</span>
-  <a href="track.html">Tra đơn hàng</a>
-</div></div>
 <header class="site">
   <div class="wrap head">
     <a class="logo" href="index.html" aria-label="KENDOMART — Trang chủ"><img class="logo-img" src="assets/logo-kendomart.svg" alt="KENDOMART" width="196" height="43"></a>
@@ -38,6 +33,18 @@
 <main class="wrap page" id="main" tabindex="-1">
   <p class="crumbs"><a href="index.html">Trang chủ</a> / <span id="catalogCrumb">Catalog</span></p>
   <h1 id="catalogTitle" data-heading-vi="Tất cả sản phẩm" data-heading-en="All products">Tất cả sản phẩm</h1>
+  <section class="section sec-cats sec-cats--catalog reveal">
+    <h2>Danh mục</h2>
+    <p class="lead">Bấm vào từng loại để xem sản phẩm, giá và size.</p>
+    <div class="cat-grid" id="catGrid">
+      <a class="cat-tile cat-tile--bogu" href="catalog.html?cat=bogu"><span class="tile-media"><img src="assets/photos/bogu-stand.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">防具</span></span><span class="meta"><b>Bogu (giáp)</b><span>Giáp tập và thi đấu</span></span></a>
+      <a class="cat-tile cat-tile--uniform" href="catalog.html?cat=uniform"><span class="tile-media"><img src="assets/photos/hero-duel.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">道着</span></span><span class="meta"><b>Đồng phục</b><span>Kendogi và hakama</span></span></a>
+      <a class="cat-tile cat-tile--shinai" href="catalog.html?cat=shinai"><span class="tile-media"><img src="assets/photos/cat-shinai.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">竹刀</span></span><span class="meta"><b>Shinai</b><span>Shinai tre, nhiều size</span></span></a>
+      <a class="cat-tile cat-tile--bokken" href="catalog.html?cat=bokken"><span class="tile-media"><img src="assets/photos/cat-bokken.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">木刀</span></span><span class="meta"><b>Bokken</b><span>Kiếm gỗ tập kata</span></span></a>
+      <a class="cat-tile cat-tile--bag cat-tile--text" href="catalog.html?cat=bag"><span class="tile-media"><span class="tile-kanji" aria-hidden="true">袋</span></span><span class="meta"><b>Túi đựng</b><span>Túi bogu và shinai</span></span></a>
+      <a class="cat-tile cat-tile--goods" href="catalog.html?cat=goods"><span class="tile-media"><img src="assets/photos/cat-tenugui.jpg" alt="" loading="lazy" decoding="async"><span class="tile-kanji" aria-hidden="true">手拭い</span></span><span class="meta"><b>Phụ kiện kendo</b><span>Tenugui, tsuba và đồ bảo hộ</span></span></a>
+    </div>
+  </section>
   <div class="catalog-layout">
     <div class="filter-scrim" id="filterScrim"></div>
     <aside class="filters" id="filters" aria-label="Bộ lọc sản phẩm">
@@ -66,11 +73,37 @@
       <div id="empty" class="empty-catalog hidden"></div>
     </section>
   </div>
-  <section class="section sec-recent hidden" id="recentSection">
+  <section class="section sec-featured reveal hidden" id="featuredSection">
+    <h2>Mua nhiều</h2>
+    <div class="grid grid--featured" id="featuredGrid"></div>
+  </section>
+  <section class="section sec-new reveal hidden" id="newSection">
+    <h2>Mới về</h2>
+    <div class="grid grid--featured" id="newGrid"></div>
+  </section>
+  <section class="section sec-recent reveal hidden" id="recentSection">
     <h2>Xem gần đây</h2>
-    <p class="lead">Sản phẩm bạn vừa xem trên thiết bị này.</p>
     <div class="grid" id="recentGrid"></div>
   </section>
+  <section class="section sec-guide reveal">
+    <div class="guide-layout">
+      <div class="guide-head">
+        <h2>Hướng dẫn</h2>
+        <p class="lead">Đo size bogu, shinai và đồng phục trước khi đặt.</p>
+      </div>
+      <div class="guide-strip">
+        <a href="guide.html#bogu"><b>Đo bogu</b><span>Cách đo men, kote, do và tare theo cơ thể.</span></a>
+        <a href="guide.html#shinai"><b>Bảng size shinai</b><span>Size 28–39 theo tuổi, chiều dài và cân nặng tối thiểu.</span></a>
+        <a href="guide.html#uniform"><b>Size đồng phục</b><span>Kendogi chọn theo chiều cao; hakama đo từ eo xuống mắt cá chân.</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="trust"><div class="row">
+    <div><b>Giao hàng toàn quốc</b><span>Phí giao hiển thị rõ trước khi đặt</span></div>
+    <div><b>Thanh toán linh hoạt</b><span>COD hoặc chuyển khoản ngân hàng</span></div>
+    <div><b>Tra đơn không cần tài khoản</b><span>Chỉ cần mã đơn và số điện thoại</span></div>
+    <div><b>Tư vấn chọn size</b><span>Theo chiều cao và cấp độ tập luyện</span></div>
+  </div></div>
 </main>
 <footer class="site">
   <div class="wrap cols">

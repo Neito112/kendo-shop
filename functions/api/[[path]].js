@@ -455,12 +455,13 @@ async function bootstrap(env) {
   const slugs = dedupeProductSlugs(prods.results);
   const variantsByProduct = await loadVariants(env, prods.results);
   const flashSales = await loadFlashSales(env);
+  const soldByProduct = await loadSoldQty(env);
   return {
     shopName: await setting(env, 'shopName', 'KENDOMART'),
     currency: 'VND',
     googleClientId: '',
     categories: cats.results,
-    products: prods.results.map((p, i) => publicProduct(p, variantsByProduct.get(p.id) || [], slugs[i], flashSales)),
+    products: prods.results.map((p, i) => publicProduct(p, variantsByProduct.get(p.id) || [], slugs[i], flashSales, soldByProduct.get(p.id) || 0)),
     shippingFee: Number(await setting(env, 'shippingFee', 30000)),
     freeShipFrom: Number(await setting(env, 'freeShipFrom', 1500000)),
     bankInfo: await setting(env, 'bankInfo', ''),
@@ -481,13 +482,29 @@ async function bootstrap(env) {
     serverNow: nowIso(),
   };
 }
-function publicProduct(p, variants, slug, flashSales) {
+function publicProduct(p, variants, slug, flashSales, soldQty) {
   return { id: p.id, sku: p.sku, name: p.name, slug: slug || slugify(p.slug || p.name),
     category: p.category, brand: p.brand,
     price: p.price, salePrice: p.sale_price, stock: p.stock, sizes: p.sizes,
     imageUrl: safeImageUrl(p.image_url), description: p.description, badge: p.badge,
     createdAt: p.created_at || '', updatedAt: p.updated_at || '',
+    soldQty: Number(soldQty) || 0,
     variants: (variants || []).map((v) => publicVariant(v, p.id, flashSales)) };
+}
+/* Lượt mua thật theo sản phẩm: tổng qty trong order_items của
+   đơn không hủy. DB cũ chưa có bảng order_items/orders thì trả
+   rỗng (hàng Mua nhiều ẩn), không làm bootstrap 500. */
+async function loadSoldQty(env) {
+  const map = new Map();
+  try {
+    const rows = await env.DB.prepare(
+      `SELECT oi.product_id AS product_id, COALESCE(SUM(oi.qty),0) AS qty
+       FROM order_items oi JOIN orders o ON o.code=oi.order_code
+       WHERE o.order_status<>'cancelled'
+       GROUP BY oi.product_id`).all();
+    for (const r of rows.results) map.set(r.product_id, Number(r.qty) || 0);
+  } catch { /* chưa có bảng đơn: không có lượt mua nào để hiện */ }
+  return map;
 }
 function publicVariant(v, productId, flashSales) {
   /* price là giá thường (admin sửa sản phẩm dùng giá này, không bị

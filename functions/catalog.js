@@ -5,7 +5,7 @@ import {
   esc, loadShop, cardHtml, pageShell, htmlResponse, catalogUrl,
   organizationLd, breadcrumbLd, priceRange, totalStock,
   categoryDescendants, countInCategory, shopErrorResponse,
-  catAttrs, catTitleAttrs, catDisplayName,
+  catAttrs, catTitleAttrs, catDisplayName, catTilesHtml,
 } from './_lib/ssr.js';
 
 export async function onRequestGet(context) {
@@ -79,17 +79,23 @@ export async function onRequestGet(context) {
       url: origin + '/product?slug=' + encodeURIComponent(p.slug),
     })),
   };
-  const filterCats = '<a href="/catalog"' + (cat === 'all' ? ' class="on"' : '') +
+  const filterCats = '<a href="/catalog"' + (cat === 'all' ? ' class="on" aria-current="true"' : '') +
     '><span class="filter-name">Tất cả</span><span class="n">' +
     products.length + '</span></a>' +
     categories.map((c) => {
       const n = countInCategory(products, categories, c.id);
       return '<a href="/catalog?cat=' + encodeURIComponent(c.id) + '"' +
-        (cat === c.id ? ' class="on"' : '') + catTitleAttrs(c) +
+        (cat === c.id ? ' class="on" aria-current="true"' : '') + catTitleAttrs(c) +
         '><span class="filter-name"' + catAttrs(c) + '>' + esc(c.name) +
         '</span><span class="n">' + n + '</span></a>';
     }).join('');
   const hasBrands = products.some((p) => p.brand);
+  const newArrivals = [...products].sort((a, b) =>
+    String(b.created_at || '').localeCompare(String(a.created_at || '')) ||
+    String(b.id).localeCompare(String(a.id))).slice(0, 8);
+  const bestSellers = products.filter((p) => Number(p.sold_qty) > 0)
+    .sort((a, b) => Number(b.sold_qty) - Number(a.sold_qty) ||
+      String(a.name).localeCompare(String(b.name), 'vi')).slice(0, 8);
   const mainHtml =
     '<main class="wrap page" id="main" tabindex="-1">' +
     '<p class="crumbs"><a href="/index.html">Trang chủ</a> / ' +
@@ -98,6 +104,7 @@ export async function onRequestGet(context) {
     '" data-heading-en="' + esc(headingEn) + '"' +
     (!unknownCat && category ? ' data-no-i18n' + catAttrs(category) : '') +
     '>' + esc(headingVi) + '</h1>' +
+    '  <section class="section sec-cats sec-cats--catalog reveal">\n    <h2>Danh mục</h2>\n    <p class="lead">Bấm vào từng loại để xem sản phẩm, giá và size.</p>\n    <div class="cat-grid" id="catGrid">' + catTilesHtml(categories, products) + '</div>\n  </section>\n' +
     '<div class="catalog-layout"><div class="filter-scrim" id="filterScrim"></div>' +
     '<aside class="filters" id="filters" aria-label="Bộ lọc sản phẩm">' +
     '<button class="btn small filter-close" id="filterClose" type="button" aria-label="Đóng bộ lọc">Đóng bộ lọc</button>' +
@@ -119,7 +126,8 @@ export async function onRequestGet(context) {
     '> Chỉ hiện hàng còn</label></div></aside>' +
     '<section><div class="toolbar">' +
     '<button class="btn filter-toggle" id="filterToggle" type="button" aria-controls="filters" aria-expanded="false">Bộ lọc</button>' +
-    '<span class="total" id="catalogTotal"><b>' + list.length + '</b> sản phẩm' +
+    '<span class="total" id="catalogTotal"><b>' + list.length + '</b> <span>sản phẩm</span>' +
+    (category ? ' · <span data-no-i18n' + catAttrs(category) + '>' + esc(category.name) + '</span>' : '') +
     (q ? ' cho “' + esc(q) + '”' : '') + '</span>' +
     '<label class="u-m0"><span class="sort-label">Sắp xếp</span> <select id="sort" aria-label="Sắp xếp">' +
     [['featured', 'Nổi bật'], ['new', 'Mới nhất'], ['priceAsc', 'Giá thấp đến cao'],
@@ -132,22 +140,51 @@ export async function onRequestGet(context) {
     '<div id="empty" class="empty-catalog' + (list.length ? ' hidden' : '') + '">' +
     (list.length ? '' : (unknownCat
       ? '<b>Danh mục không tồn tại</b>Danh mục bạn tìm không có trong catalog. <a href="/catalog">Xem tất cả sản phẩm</a>.'
+      : category && countInCategory(products, categories, category.id) === 0
+      ? '<div class="empty-main"><b><span>Chưa có sản phẩm</span> ' +
+        '<span data-no-i18n' + catAttrs(category) + '>' + esc(category.name) + '</span></b>' +
+        '<p>Xem tất cả sản phẩm hoặc đọc hướng dẫn chọn size.</p></div>' +
+        '<nav class="empty-links" aria-label="Hướng dẫn chọn size">' +
+        '<a href="/catalog">Xem tất cả sản phẩm</a>' +
+        '<a href="/guide.html">Hướng dẫn chọn size</a></nav>'
       : products.length
       ? '<b>Không có sản phẩm phù hợp</b>Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm.'
-      : '<div class="empty-main"><b>Catalog đang được cập nhật</b>' +
-        '<p>Sản phẩm thật sẽ xuất hiện tại đây sau khi chủ shop nhập hàng và ảnh.</p></div>' +
+      : '<div class="empty-main"><b>Chưa có sản phẩm</b>' +
+        '<p>Sản phẩm sẽ hiện tại đây khi shop nhập hàng.</p></div>' +
         '<nav class="empty-links" aria-label="Hướng dẫn chọn size">' +
         '<a href="/guide.html">Hướng dẫn chọn size</a>' +
         '<a href="/track.html">Tra đơn hàng</a></nav>')) +
     '</div></section></div>' +
-    /* Xem gần đây (localStorage phía khách) hydrate điền vào. */
-    '<section class="section hidden" id="recentSection">' +
+    '<section class="section sec-featured reveal' + (bestSellers.length ? '' : ' hidden') + '" id="featuredSection">' +
+    '<h2>Mua nhiều</h2>' +
+    '<div class="grid grid--featured" id="featuredGrid">' +
+    bestSellers.map((p) => cardHtml(origin, categories, p)).join('') + '</div></section>' +
+    '<section class="section sec-new reveal' + (newArrivals.length ? '' : ' hidden') + '" id="newSection">' +
+    '<h2>Mới về</h2>' +
+    '<div class="grid grid--featured" id="newGrid">' +
+    newArrivals.map((p) => cardHtml(origin, categories, p)).join('') + '</div></section>' +
+    '<section class="section sec-recent reveal hidden" id="recentSection">' +
     '<h2>Xem gần đây</h2>' +
-    '<p class="lead">Sản phẩm bạn vừa xem trên thiết bị này.</p>' +
-    '<div class="grid" id="recentGrid"></div></section></main>';
+    '<div class="grid" id="recentGrid"></div></section>' +
+    '<section class="section sec-guide reveal">' +
+    '<div class="guide-layout"><div class="guide-head">' +
+    '<h2>Hướng dẫn</h2>' +
+    '<p class="lead">Đo size bogu, shinai và đồng phục trước khi đặt.</p></div>' +
+    '<div class="guide-strip">' +
+    '<a href="/guide.html#bogu"><b>Đo bogu</b><span>Cách đo men, kote, do và tare theo cơ thể.</span></a>' +
+    '<a href="/guide.html#shinai"><b>Bảng size shinai</b><span>Size 28–39 theo tuổi, chiều dài và cân nặng tối thiểu.</span></a>' +
+    '<a href="/guide.html#uniform"><b>Size đồng phục</b><span>Kendogi chọn theo chiều cao; hakama đo từ eo xuống mắt cá chân.</span></a>' +
+    '</div></div></section>' +
+    '<div class="trust"><div class="row">' +
+    '<div><b>Giao hàng toàn quốc</b><span>Phí giao hiển thị rõ trước khi đặt</span></div>' +
+    '<div><b>Thanh toán linh hoạt</b><span>COD hoặc chuyển khoản ngân hàng</span></div>' +
+    '<div><b>Tra đơn không cần tài khoản</b><span>Chỉ cần mã đơn và số điện thoại</span></div>' +
+    '<div><b>Tư vấn chọn size</b><span>Theo chiều cao và cấp độ tập luyện</span></div>' +
+    '</div></div></main>';
   return htmlResponse(pageShell({
     origin, page: 'catalog', title, description, canonical, noindex: unknownCat,
     ogType: 'website', categories, mainHtml,
+    activeCat: unknownCat ? '' : cat,
     jsonLdBlocks: [organizationLd(origin), itemList, breadcrumbLd([
       { name: 'Trang chủ', url: origin + '/index.html' },
       { name: unknownCat ? 'Catalog' : category ? category.name : 'Catalog', url: canonical },
