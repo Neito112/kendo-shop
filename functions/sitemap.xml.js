@@ -1,4 +1,4 @@
-// MENKOTE sitemap động — route /sitemap.xml (Pages Functions).
+// KENDOMART sitemap động — route /sitemap.xml (Pages Functions).
 // Nội dung sinh từ D1 lúc request: trang tĩnh + danh mục + sản
 // phẩm đang bán. D1 lỗi/thiếu binding: trả 503 rõ ràng thay vì
 // sitemap thiếu sản phẩm khiến crawler hiểu nhầm catalog trống.

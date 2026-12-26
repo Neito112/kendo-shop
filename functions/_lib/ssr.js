@@ -1,4 +1,4 @@
-// MENKOTE SSR dùng chung cho functions/catalog.js và functions/product.js.
+// KENDOMART SSR dùng chung cho functions/catalog.js và functions/product.js.
 // Server-render meta/OG/JSON-LD + nội dung từ D1 để crawler không chạy
 // JS vẫn thấy sản phẩm/danh mục; trang vẫn nạp assets/app.js để hydrate
 // (lọc, giỏ, chọn size) như catalog.html/product.html tĩnh hiện tại.
@@ -365,7 +365,7 @@ export function pageShell({ origin, page, title, description, canonical,
     '<span id="demoNote" class="hidden">Bản xem trước giao diện</span>' +
     '<a href="/track.html">Tra đơn hàng</a></div></div>\n' +
     '<header class="site"><div class="wrap head">' +
-    '<a class="logo" href="/index.html">MENKOTE<b>.</b></a>' +
+    '<a class="logo" href="/index.html" aria-label="KENDOMART — Trang chủ"><img class="logo-img" src="/assets/logo-kendomart.svg" alt="KENDOMART" width="196" height="43"></a>' +
     '<form class="search" action="/catalog" method="get" role="search">' +
     '<input id="q" name="q" type="search" placeholder="Tìm bogu, shinai, hakama..." aria-label="Tìm sản phẩm">' +
     '<button type="submit">Tìm</button></form>' +
@@ -377,7 +377,7 @@ export function pageShell({ origin, page, title, description, canonical,
     catLinks + '</div></nav></header>\n' +
     mainHtml + '\n' +
     '<footer class="site"><div class="wrap cols"><div>' +
-    '<span class="brand">MENKOTE<b>.</b></span>' +
+    '<span class="brand"><img class="brand-img" src="/assets/logo-kendomart-on-dark.svg" alt="KENDOMART" width="220" height="48"></span>' +
     '<p>Trang bị kendo: bogu, đồng phục, shinai, bokken và phụ kiện, chọn theo cấp độ tập luyện.</p></div>' +
     '<div><h3>Danh mục</h3><div id="footCats">' + footCats + '</div></div>' +
     '<div><h3>Hỗ trợ</h3><a href="/guide.html">Hướng dẫn chọn size</a>' +
@@ -385,7 +385,7 @@ export function pageShell({ origin, page, title, description, canonical,
     '<a href="/cart.html">Giỏ hàng</a></div>' +
     '<div><h3>Liên hệ</h3><p>Thông tin liên hệ và địa chỉ cửa hàng sẽ được cập nhật khi mở bán.</p>' +
     '<a href="/login.html">Đăng nhập / Đăng ký</a></div></div>' +
-    '<div class="wrap base"><span>© MENKOTE</span></div></footer>\n' +
+    '<div class="wrap base"><span>© KENDOMART</span></div></footer>\n' +
     '<nav class="bottom-nav" aria-label="Điều hướng chính">' +
     '<a href="/index.html" data-nav="home">Trang chủ</a>' +
     '<a href="/catalog" data-nav="catalog">Catalog</a>' +
@@ -407,8 +407,8 @@ export function htmlResponse(html, status = 200) {
 
 export function organizationLd(origin) {
   return { '@context': 'https://schema.org', '@type': 'Organization',
-    name: 'MENKOTE', url: origin + '/',
-    logo: origin + '/assets/photos/hero-duel.jpg' };
+    name: 'KENDOMART', url: origin + '/',
+    logo: origin + '/assets/logo-kendomart.svg' };
 }
 export function breadcrumbLd(items) {
   return { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -421,8 +421,8 @@ export function breadcrumbLd(items) {
 export function shopErrorResponse(origin, page) {
   return htmlResponse(pageShell({
     origin, page: page || 'catalog',
-    title: 'Shop tạm thời không khả dụng — MENKOTE',
-    description: 'MENKOTE đang bảo trì dữ liệu, vui lòng quay lại sau ít phút.',
+    title: 'Shop tạm thời không khả dụng — KENDOMART',
+    description: 'KENDOMART đang bảo trì dữ liệu, vui lòng quay lại sau ít phút.',
     canonical: origin + '/catalog', categories: [], noindex: true,
     mainHtml: '<main class="wrap page"><h1>Shop tạm thời không khả dụng</h1>' +
       '<div class="empty-catalog"><b>Chưa tải được dữ liệu sản phẩm</b>' +

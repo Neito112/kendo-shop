@@ -970,3 +970,16 @@ nav.cats a:last-child{flex-basis:168px;width:168px;
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Thương hiệu KENDOMART (logo final 26/12/2026) ----------
+   Logo compact SVG (Ensō K + ENDOMART Rampart One + triện 剣道 B)
+   thay chữ MENKOTE. Bề rộng theo đúng cột logo cố định sẵn có của
+   header (200/180/164/140/118px) nên layout + khóa vị trí đổi
+   VI/EN không đổi; tỉ lệ mực 428,2x79,3, height auto theo width. */
+.logo-img{display:block;width:196px;height:auto}
+footer.site .brand-img{display:block;width:220px;height:auto}
+@media (max-width:1100px){.logo-img{width:176px}}
+@media (max-width:900px){.logo-img{width:160px}}
+@media (max-width:820px){.logo-img{width:136px}
+  footer.site .brand-img{width:190px}}
+@media (max-width:480px){.logo-img{width:114px}}

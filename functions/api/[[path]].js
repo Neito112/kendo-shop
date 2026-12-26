@@ -1,4 +1,4 @@
-// MENKOTE API — Cloudflare Pages Functions + D1
+// KENDOMART API — Cloudflare Pages Functions + D1
 // Phân quyền tài khoản và tiếp nhận đơn hàng chạy tại đây (phía server).
 // Frontend tĩnh nằm ở index.html cùng repo GitHub, Cloudflare Pages phục vụ cả hai.
 import { safeImageUrl, dedupeProductSlugs, loadFlashSales,
@@ -456,7 +456,7 @@ async function bootstrap(env) {
   const variantsByProduct = await loadVariants(env, prods.results);
   const flashSales = await loadFlashSales(env);
   return {
-    shopName: await setting(env, 'shopName', 'MENKOTE'),
+    shopName: await setting(env, 'shopName', 'KENDOMART'),
     currency: 'VND',
     googleClientId: '',
     categories: cats.results,
@@ -795,7 +795,7 @@ async function updateProfile(env, request, data) {
 /* ---------- Gửi mail + hàng đợi thử lại (giai đoạn 5+6) ----------
    Provider duy nhất hiện nối là Resend qua HTTPS API, cấu hình bằng
    biến môi trường RESEND_API_KEY (secret) + MAIL_FROM (địa chỉ gửi
-   thuộc domain đã xác thực ở Resend, dạng "MENKOTE <shop@domain>"
+   thuộc domain đã xác thực ở Resend, dạng "KENDOMART <shop@domain>"
    hoặc email trần). Thiếu một trong hai -> mailConfigured:false.
    sendMail KHÔNG BAO GIỜ throw và không log nội dung mail: đã cấu
    hình thì thử gửi ngay; gửi lỗi hoặc chưa cấu hình thì ghi vào
@@ -996,7 +996,7 @@ async function sendOrderConfirmationMail(env, request, order) {
     : 'Thanh toán khi nhận hàng (COD).';
   const trackUrl = origin ? origin + '/track.html' : '';
   const text = [
-    'MENKOTE cảm ơn bạn đã đặt hàng.',
+    'KENDOMART cảm ơn bạn đã đặt hàng.',
     '',
     'Mã đơn: ' + order.code,
     ...lines,
@@ -1007,7 +1007,7 @@ async function sendOrderConfirmationMail(env, request, order) {
     'Phương thức: ' + payText,
     ...(trackUrl ? ['', 'Tra trạng thái đơn bằng mã đơn và số điện thoại: ' + trackUrl] : []),
   ].join('\n');
-  const html = '<p>MENKOTE cảm ơn bạn đã đặt hàng.</p>' +
+  const html = '<p>KENDOMART cảm ơn bạn đã đặt hàng.</p>' +
     '<p>Mã đơn: <b>' + escapeHtmlMail(order.code) + '</b></p><ul>' +
     order.lines.map((l) => '<li>' + escapeHtmlMail(l.name) +
       (l.size ? ' (size ' + escapeHtmlMail(l.size) + ')' : '') +
@@ -1019,7 +1019,7 @@ async function sendOrderConfirmationMail(env, request, order) {
       escapeHtmlMail(trackUrl) + '</a></p>' : '');
   await sendMail(env, {
     to: order.email,
-    subject: 'MENKOTE — Xác nhận đơn ' + order.code,
+    subject: 'KENDOMART — Xác nhận đơn ' + order.code,
     text, html,
   });
 }
@@ -1077,12 +1077,12 @@ async function forgotPassword(env, data, request) {
           encodeURIComponent(token);
         const sent = await sendMail(env, {
           to: email,
-          subject: 'MENKOTE — Đặt lại mật khẩu',
-          text: 'Bạn vừa yêu cầu đặt lại mật khẩu tài khoản MENKOTE.\n\n' +
+          subject: 'KENDOMART — Đặt lại mật khẩu',
+          text: 'Bạn vừa yêu cầu đặt lại mật khẩu tài khoản KENDOMART.\n\n' +
             'Mở liên kết sau trong vòng 1 giờ để đặt mật khẩu mới:\n' +
             resetUrl + '\n\nLiên kết chỉ dùng một lần. ' +
             'Nếu bạn không yêu cầu, hãy bỏ qua email này.',
-          html: '<p>Bạn vừa yêu cầu đặt lại mật khẩu tài khoản MENKOTE.</p>' +
+          html: '<p>Bạn vừa yêu cầu đặt lại mật khẩu tài khoản KENDOMART.</p>' +
             '<p><a href="' + escapeHtmlMail(resetUrl) + '">' +
             'Đặt lại mật khẩu</a> (liên kết hết hạn sau 1 giờ, ' +
             'chỉ dùng một lần).</p>' +
@@ -1157,12 +1157,12 @@ async function sendVerificationMail(env, request, email) {
     encodeURIComponent(token);
   const sent = await sendMail(env, {
     to: email,
-    subject: 'MENKOTE — Xác thực email tài khoản',
-    text: 'Cảm ơn bạn đã đăng ký tài khoản MENKOTE.\n\n' +
+    subject: 'KENDOMART — Xác thực email tài khoản',
+    text: 'Cảm ơn bạn đã đăng ký tài khoản KENDOMART.\n\n' +
       'Mở liên kết sau trong vòng 24 giờ để xác thực email:\n' +
       verifyUrl + '\n\nLiên kết chỉ dùng một lần. ' +
       'Nếu bạn không đăng ký, hãy bỏ qua email này.',
-    html: '<p>Cảm ơn bạn đã đăng ký tài khoản MENKOTE.</p>' +
+    html: '<p>Cảm ơn bạn đã đăng ký tài khoản KENDOMART.</p>' +
       '<p><a href="' + escapeHtmlMail(verifyUrl) + '">' +
       'Xác thực email</a> (liên kết hết hạn sau 24 giờ, ' +
       'chỉ dùng một lần).</p>' +
@@ -3045,8 +3045,8 @@ async function createStockAlert(env, request, data) {
     status: row ? row.status : 'pending', duplicate: !created,
     alreadyInStock: inStock,
     message: inStock
-      ? 'Sản phẩm đang còn hàng, MENKOTE đã ghi email thông báo cho bạn.'
-      : 'Đã đăng ký. MENKOTE sẽ gửi email khi sản phẩm có hàng lại.' };
+      ? 'Sản phẩm đang còn hàng, KENDOMART đã ghi email thông báo cho bạn.'
+      : 'Đã đăng ký. KENDOMART sẽ gửi email khi sản phẩm có hàng lại.' };
 }
 /* Quét đăng ký pending của các sản phẩm cho trước: variant được
    theo dõi (hoặc bất kỳ variant đang bán nào, nếu đăng ký cấp sản
@@ -3101,21 +3101,21 @@ async function notifyStockAlerts(env, request, productIds) {
       : '';
     const label = row.product_name + (sizeLabel ? ' (size ' + sizeLabel + ')' : '');
     const text = [
-      'MENKOTE thông báo: sản phẩm bạn chờ đã có hàng lại.',
+      'KENDOMART thông báo: sản phẩm bạn chờ đã có hàng lại.',
       '',
       label,
       link ? 'Xem sản phẩm: ' + link : '',
       '',
       'Số lượng có hạn, bạn đặt sớm để giữ hàng nhé.',
     ].filter(Boolean).join('\n');
-    const html = '<p>MENKOTE thông báo: sản phẩm bạn chờ đã có hàng lại.</p>' +
+    const html = '<p>KENDOMART thông báo: sản phẩm bạn chờ đã có hàng lại.</p>' +
       '<p><b>' + escapeHtmlMail(label) + '</b></p>' +
       (link ? '<p><a href="' + escapeHtmlMail(link) +
-        '">Xem sản phẩm tại MENKOTE</a></p>' : '') +
+        '">Xem sản phẩm tại KENDOMART</a></p>' : '') +
       '<p>Số lượng có hạn, bạn đặt sớm để giữ hàng nhé.</p>';
     const queuedId = await enqueueMail(env, {
       to: row.email,
-      subject: 'MENKOTE: ' + row.product_name + ' đã có hàng lại',
+      subject: 'KENDOMART: ' + row.product_name + ' đã có hàng lại',
       text, html,
     }, 'stock_alert');
     if (!queuedId) {
@@ -3194,24 +3194,24 @@ async function remindAbandonedCarts(env, request) {
       '- ' + l.name + (l.size ? ' (size ' + l.size + ')' : '') +
       ' × ' + l.qty);
     const text = [
-      'MENKOTE nhắc bạn: giỏ hàng của bạn đang chờ thanh toán.',
+      'KENDOMART nhắc bạn: giỏ hàng của bạn đang chờ thanh toán.',
       '',
       ...lineText,
       '',
       cartUrl ? 'Mở giỏ hàng: ' + cartUrl : '',
       'Nếu bạn đã đặt hàng hoặc không còn cần nữa, cứ bỏ qua email này.',
     ].filter(Boolean).join('\n');
-    const html = '<p>MENKOTE nhắc bạn: giỏ hàng của bạn đang chờ thanh toán.</p>' +
+    const html = '<p>KENDOMART nhắc bạn: giỏ hàng của bạn đang chờ thanh toán.</p>' +
       '<ul>' + lines.results.map((l) =>
         '<li>' + escapeHtmlMail(l.name) +
         (l.size ? ' (size ' + escapeHtmlMail(l.size) + ')' : '') +
         ' × ' + Number(l.qty || 0) + '</li>').join('') + '</ul>' +
       (cartUrl ? '<p><a href="' + escapeHtmlMail(cartUrl) +
-        '">Mở giỏ hàng tại MENKOTE</a></p>' : '') +
+        '">Mở giỏ hàng tại KENDOMART</a></p>' : '') +
       '<p>Nếu bạn đã đặt hàng hoặc không còn cần nữa, cứ bỏ qua email này.</p>';
     const queuedId = await enqueueMail(env, {
       to: email,
-      subject: 'MENKOTE: giỏ hàng của bạn đang chờ thanh toán',
+      subject: 'KENDOMART: giỏ hàng của bạn đang chờ thanh toán',
       text, html,
     }, 'cart_reminder');
     if (!queuedId) {
@@ -10246,7 +10246,7 @@ async function adminExportOrdersCsv(env, request, url) {
   await audit(env, user.email, 'report.export_csv', '',
     rows.results.length + ' đơn' +
     (from || to ? ' từ ' + (from || '...') + ' đến ' + (to || '...') : ''));
-  const filename = 'menkote-orders-' +
+  const filename = 'kendomart-orders-' +
     (from || to ? (from || 'start') + '_' + (to || 'end')
       : nowIso().slice(0, 10)) + '.csv';
   return csvDownloadResponse(lines, filename);
@@ -10297,7 +10297,7 @@ async function adminExportProductsCsv(env, request, url) {
   await audit(env, user.email, 'product.export_csv', '',
     (rows.results.length) + ' dòng' +
     (from || to ? ' từ ' + (from || '...') + ' đến ' + (to || '...') : ''));
-  const filename = 'menkote-products-' +
+  const filename = 'kendomart-products-' +
     (from || to ? (from || 'start') + '_' + (to || 'end')
       : nowIso().slice(0, 10)) + '.csv';
   return csvDownloadResponse(lines, filename);
@@ -10831,7 +10831,7 @@ async function adminBackup(env, request) {
   await audit(env, user.email, 'backup.export', '',
     Object.entries(counts).map(([k, v]) => k + '=' + v).join(' '));
   return {
-    meta: { shop: 'MENKOTE', version: 9, exportedAt: nowIso(),
+    meta: { shop: 'KENDOMART', version: 9, exportedAt: nowIso(),
       exportedBy: user.email, counts, missingTables: missing,
       excluded: ['credential hashes', 'session tokens',
         'password reset tokens', 'email verification tokens',

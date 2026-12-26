@@ -1,4 +1,4 @@
-/* MENKOTE service worker (giai đoạn 9, cứng hoá từ giai đoạn 8) — cache tĩnh an toàn.
+/* KENDOMART service worker (giai đoạn 9, cứng hoá từ giai đoạn 8) — cache tĩnh an toàn.
    Nguyên tắc cứng:
    - KHÔNG bao giờ cache /api/, trang checkout/account/admin/cart/
      track/login/reset/verify (kể cả viết HOA, percent-encoding,
@@ -13,10 +13,12 @@
    Đổi CACHE_VERSION mỗi lần đổi danh sách precache/chiến lược. */
 'use strict';
 
-/* v9-4: app.js sửa tab title song ngữ (catalog/reset/verify/...);
+/* v9-5: thương hiệu KENDOMART (logo/favicon mới) — bump để
+   khách cũ bỏ precache MENKOTE ngay lần tải sau deploy.
+   v9-4: app.js sửa tab title song ngữ (catalog/reset/verify/...);
    bump version để khách cũ bỏ precache app.js cũ ngay lần tải sau
    deploy, không kẹt bản cũ thêm một lượt stale-while-revalidate. */
-var CACHE_VERSION = 'menkote-v9-4';
+var CACHE_VERSION = 'menkote-v9-5';
 var STATIC_CACHE = CACHE_VERSION + '-static';
 var PAGE_CACHE = CACHE_VERSION + '-pages';
 
@@ -28,6 +30,8 @@ var PRECACHE = [
   '/config.js',
   '/manifest.webmanifest',
   '/assets/icon.svg',
+  '/assets/logo-kendomart.svg',
+  '/assets/logo-kendomart-on-dark.svg',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
   '/assets/photos/hero-duel.jpg',

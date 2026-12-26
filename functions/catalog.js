@@ -1,4 +1,4 @@
-// MENKOTE SSR catalog — route /catalog (Pages Functions).
+// KENDOMART SSR catalog — route /catalog (Pages Functions).
 // Không đụng catalog.html tĩnh: URL /catalog.html vẫn do file tĩnh phục vụ.
 // Query: cat (id hoặc slug danh mục), q, brand, price (lo-hi), stock=1, sort.
 import {
@@ -63,12 +63,12 @@ export async function onRequestGet(context) {
     : category ? category.name : 'Tất cả sản phẩm';
   const headingEn = unknownCat ? 'Category not found'
     : category ? catDisplayName(category, 'en') : 'All products';
-  const title = headingVi + ' — MENKOTE';
+  const title = headingVi + ' — KENDOMART';
   const description = unknownCat
-    ? 'Danh mục không tồn tại tại MENKOTE.'
+    ? 'Danh mục không tồn tại tại KENDOMART.'
     : category
-    ? 'Danh mục ' + category.name + ' tại MENKOTE: giá, size và tồn kho cập nhật từ shop.'
-    : 'Catalog MENKOTE: lọc bogu, đồng phục, shinai, bokken và phụ kiện kendo theo danh mục, thương hiệu, khoảng giá và tình trạng hàng.';
+    ? 'Danh mục ' + category.name + ' tại KENDOMART: giá, size và tồn kho cập nhật từ shop.'
+    : 'Catalog KENDOMART: lọc bogu, đồng phục, shinai, bokken và phụ kiện kendo theo danh mục, thương hiệu, khoảng giá và tình trạng hàng.';
   const canonical = catalogUrl(origin, unknownCat ? 'all' : cat);
   const itemList = {
     '@context': 'https://schema.org', '@type': 'ItemList',

@@ -1,4 +1,4 @@
-// MENKOTE robots.txt động — route /robots.txt (Pages Functions).
+// KENDOMART robots.txt động — route /robots.txt (Pages Functions).
 // Không cần D1: chặn /api/ và trang quản trị/tài khoản/giỏ/thanh
 // toán/đăng nhập/tra đơn, trỏ về sitemap cùng origin.
 import { buildRobots } from './_lib/site.js';

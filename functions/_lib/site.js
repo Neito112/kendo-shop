@@ -1,4 +1,4 @@
-// MENKOTE sitemap.xml + robots.txt động (giai đoạn 4).
+// KENDOMART sitemap.xml + robots.txt động (giai đoạn 4).
 // Route: functions/sitemap.xml.js phục vụ /sitemap.xml và
 // functions/robots.txt.js phục vụ /robots.txt theo file-based
 // routing của Cloudflare Pages Functions (tên file gồm cả phần mở

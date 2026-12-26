@@ -1,4 +1,4 @@
-/* MENKOTE — JS dùng chung cho mọi trang.
+/* KENDOMART — JS dùng chung cho mọi trang.
    Mỗi trang HTML riêng (index/catalog/product/cart/checkout/login/
    account/admin/track/guide) nạp file này; init chạy theo data-page.
    API Cloudflare giữ nguyên, không đổi hợp đồng gọi. */
@@ -695,8 +695,8 @@
     'Chưa tải được đánh giá lúc này.': 'Reviews could not be loaded right now.',
     'Sản phẩm liên quan': 'Related products',
     'Thông báo khi có hàng': 'Notify me when in stock',
-    'Sản phẩm đang hết hàng. Để lại email, MENKOTE sẽ báo khi có hàng lại.':
-      'This item is out of stock. Leave your email and MENKOTE will notify you when it returns.',
+    'Sản phẩm đang hết hàng. Để lại email, KENDOMART sẽ báo khi có hàng lại.':
+      'This item is out of stock. Leave your email and KENDOMART will notify you when it returns.',
     'Email nhận thông báo': 'Email for notification',
     'Đăng ký nhận thông báo': 'Notify me',
     /* Giỏ hàng */
@@ -762,34 +762,34 @@
     '/ Thanh toán': '/ Checkout', '/ Tài khoản': '/ Account',
     '/ Tra đơn hàng': '/ Track order',
     '/ Hướng dẫn chọn size': '/ Size guide',
-    'Trang bị kendo — MENKOTE': 'Kendo gear — MENKOTE',
-    'Catalog sản phẩm — MENKOTE': 'Product catalog — MENKOTE',
+    'Trang bị kendo — KENDOMART': 'Kendo gear — KENDOMART',
+    'Catalog sản phẩm — KENDOMART': 'Product catalog — KENDOMART',
     /* Tab title SSR catalog (functions/catalog.js ghi VI): phải có
-       cặp đầy đủ kèm "— MENKOTE", nếu không translateText(document
+       cặp đầy đủ kèm "— KENDOMART", nếu không translateText(document
        .title) không khớp và tab giữ tiếng Việt ở EN. */
-    'Tất cả sản phẩm — MENKOTE': 'All products — MENKOTE',
-    'Danh mục không tồn tại — MENKOTE': 'Category not found — MENKOTE',
-    'Giỏ hàng — MENKOTE': 'Cart — MENKOTE',
-    'Thanh toán — MENKOTE': 'Checkout — MENKOTE',
-    'Tài khoản của tôi — MENKOTE': 'My account — MENKOTE',
-    'Đăng nhập — MENKOTE': 'Sign in — MENKOTE',
-    'Tra đơn hàng — MENKOTE': 'Track order — MENKOTE',
-    'Chi tiết sản phẩm — MENKOTE': 'Product details — MENKOTE',
-    'Hướng dẫn chọn size — MENKOTE': 'Size guide — MENKOTE',
-    'Quản trị shop — MENKOTE': 'Shop admin — MENKOTE',
+    'Tất cả sản phẩm — KENDOMART': 'All products — KENDOMART',
+    'Danh mục không tồn tại — KENDOMART': 'Category not found — KENDOMART',
+    'Giỏ hàng — KENDOMART': 'Cart — KENDOMART',
+    'Thanh toán — KENDOMART': 'Checkout — KENDOMART',
+    'Tài khoản của tôi — KENDOMART': 'My account — KENDOMART',
+    'Đăng nhập — KENDOMART': 'Sign in — KENDOMART',
+    'Tra đơn hàng — KENDOMART': 'Track order — KENDOMART',
+    'Chi tiết sản phẩm — KENDOMART': 'Product details — KENDOMART',
+    'Hướng dẫn chọn size — KENDOMART': 'Size guide — KENDOMART',
+    'Quản trị shop — KENDOMART': 'Shop admin — KENDOMART',
     /* Cùng cơ chế title qua từ điển: reset/verify tĩnh, product
        SSR không tìm thấy (functions/product.js) và trang lỗi 503
        (shopErrorResponse trong functions/_lib/ssr.js). Thiếu cặp
-       đầy đủ kèm "— MENKOTE" thì đổi VI->EN tại chỗ tab vẫn giữ
+       đầy đủ kèm "— KENDOMART" thì đổi VI->EN tại chỗ tab vẫn giữ
        tiếng Việt (EN->VI vẫn đúng vì title gốc là VI). Cặp trần
        đi kèm cho H1 cùng chữ trên các trang đó. */
-    'Đặt lại mật khẩu — MENKOTE': 'Reset password — MENKOTE',
+    'Đặt lại mật khẩu — KENDOMART': 'Reset password — KENDOMART',
     'Đặt lại mật khẩu': 'Reset password',
-    'Xác thực email — MENKOTE': 'Verify email — MENKOTE',
+    'Xác thực email — KENDOMART': 'Verify email — KENDOMART',
     'Xác thực email': 'Verify email',
-    'Không tìm thấy sản phẩm — MENKOTE': 'Product not found — MENKOTE',
-    'Shop tạm thời không khả dụng — MENKOTE':
-      'Shop temporarily unavailable — MENKOTE',
+    'Không tìm thấy sản phẩm — KENDOMART': 'Product not found — KENDOMART',
+    'Shop tạm thời không khả dụng — KENDOMART':
+      'Shop temporarily unavailable — KENDOMART',
     'Shop tạm thời không khả dụng': 'Shop temporarily unavailable',
     /* Giai đoạn 9: timeline, hỏi đáp, combo, giới thiệu, cookie */
     'Tiến trình đơn hàng': 'Order timeline',
@@ -823,8 +823,8 @@
     'Đã sao chép liên kết giới thiệu': 'Referral link copied',
     'Mã giới thiệu (nếu có)': 'Referral code (if any)',
     'Chúng tôi dùng cookie': 'We use cookies',
-    'MENKOTE chỉ tải analytics khi bạn đồng ý. Từ chối thì không có cookie analytics nào được đặt.':
-      'MENKOTE only loads analytics with your consent. If you decline, no analytics cookies are set.',
+    'KENDOMART chỉ tải analytics khi bạn đồng ý. Từ chối thì không có cookie analytics nào được đặt.':
+      'KENDOMART only loads analytics with your consent. If you decline, no analytics cookies are set.',
     'Đồng ý': 'Accept',
     'Từ chối': 'Decline',
     'Cài đặt cookie': 'Cookie settings',
@@ -1035,7 +1035,7 @@
       } catch (e) { catParam = null; }
       if (catParam && catParam !== 'all') return false;
     }
-    var catTitle = heading + ' — MENKOTE';
+    var catTitle = heading + ' — KENDOMART';
     if (document.title !== catTitle) document.title = catTitle;
     return true;
   }
@@ -1247,7 +1247,7 @@
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-label', 'Chúng tôi dùng cookie');
     banner.innerHTML = '<div><b>Chúng tôi dùng cookie</b><p>' +
-      'MENKOTE chỉ tải analytics khi bạn đồng ý. Từ chối thì không có cookie analytics nào được đặt.</p></div>' +
+      'KENDOMART chỉ tải analytics khi bạn đồng ý. Từ chối thì không có cookie analytics nào được đặt.</p></div>' +
       '<div class="consent-actions">' +
       '<button type="button" class="btn" data-action="consentDecline">Từ chối</button>' +
       '<button type="button" class="btn primary" data-action="consentAccept">Đồng ý</button></div>';
@@ -1806,8 +1806,8 @@
   }
   function organizationLd() {
     return { '@context': 'https://schema.org', '@type': 'Organization',
-      name: 'MENKOTE', url: location.origin + '/',
-      logo: location.origin + '/assets/photos/hero-duel.jpg' };
+      name: 'KENDOMART', url: location.origin + '/',
+      logo: location.origin + '/assets/logo-kendomart.svg' };
   }
   function breadcrumbLd(items) {
     return { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -1819,8 +1819,8 @@
     injectJsonLd('ld-organization', organizationLd());
     injectJsonLd('ld-breadcrumb', breadcrumbLd([
       { name: 'Trang chủ', url: location.origin + '/index.html' }]));
-    setMeta('og:title', 'Trang bị kendo — MENKOTE');
-    setMeta('og:description', 'MENKOTE — bogu, đồng phục, shinai, bokken và phụ kiện kendo.');
+    setMeta('og:title', 'Trang bị kendo — KENDOMART');
+    setMeta('og:description', 'KENDOMART — bogu, đồng phục, shinai, bokken và phụ kiện kendo.');
     setMeta('og:type', 'website');
     setMeta('og:image', location.origin + '/assets/photos/hero-duel.jpg');
     setMeta('og:url', location.href);
@@ -1855,8 +1855,8 @@
       { name: catDisplayNameById(p.category),
         url: location.origin + (staticMode ? '/catalog.html?cat=' : '/catalog?cat=') + encodeURIComponent(p.category) },
       { name: p.name, url: location.href }]));
-    setMeta('og:title', p.name + ' — MENKOTE');
-    setMeta('og:description', p.description || (p.name + ' tại MENKOTE, giá ' + fmt(r.min) + '.'));
+    setMeta('og:title', p.name + ' — KENDOMART');
+    setMeta('og:description', p.description || (p.name + ' tại KENDOMART, giá ' + fmt(r.min) + '.'));
     setMeta('og:type', 'product');
     var ogImage = 'https://kendo-shop.pages.dev/assets/photos/hero-duel.jpg';
     if (safeImageUrl(p.imageUrl)) {
@@ -2289,10 +2289,10 @@
     /* Chỉ ghi tab title khi trang thật sự có H1 catalog: trang
        lỗi 503 SSR (shopErrorResponse, data-page=catalog nhưng
        không có #catalogTitle) giữ title lỗi của nó, đổi ngôn ngữ
-       qua cặp từ điển "Shop tạm thời không khả dụng — MENKOTE". */
+       qua cặp từ điển "Shop tạm thời không khả dụng — KENDOMART". */
     if (title) {
       document.title = (lang === 'en' ? headingEn : headingVi) +
-        ' — MENKOTE';
+        ' — KENDOMART';
     }
 
     var catBox = el('filterCats');
@@ -2433,7 +2433,7 @@
         'Sản phẩm có thể đã ngừng bán. <a href="' + catalogLink('all') + '">Quay lại catalog</a></div>';
       return;
     }
-    document.title = p.name + ' — MENKOTE';
+    document.title = p.name + ' — KENDOMART';
     recordRecent(p.id);
     var crumb = el('productCrumb');
     if (crumb) crumb.innerHTML = '<a href="index.html">Trang chủ</a> / ' +
@@ -2474,7 +2474,7 @@
       '<a class="btn" href="cart.html">Xem giỏ hàng</a></div>' +
       '<div class="stock-alert-box hidden" id="stockAlertBox">' +
       '<p><b>Thông báo khi có hàng</b><br>' +
-      'Sản phẩm đang hết hàng. Để lại email, MENKOTE sẽ báo khi có hàng lại.</p>' +
+      'Sản phẩm đang hết hàng. Để lại email, KENDOMART sẽ báo khi có hàng lại.</p>' +
       '<div class="stock-alert-row">' +
       '<input class="field" id="stockAlertEmail" type="email" ' +
       'placeholder="Email nhận thông báo" aria-label="Email nhận thông báo" ' +
@@ -4155,7 +4155,7 @@
         { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'menkote-backup-' +
+      a.download = 'kendomart-backup-' +
         new Date().toISOString().slice(0, 10) + '.json';
       document.body.appendChild(a);
       a.click();
@@ -4253,13 +4253,13 @@
   window.exportOrdersCsv = function () {
     downloadCsv('/api/admin/orders/export.csv' +
       exportRangeQuery('exportFrom', 'exportTo'),
-      'menkote-orders-' + new Date().toISOString().slice(0, 10) + '.csv',
+      'kendomart-orders-' + new Date().toISOString().slice(0, 10) + '.csv',
       el('reportMsg'), 'Đã xuất CSV đơn hàng');
   };
   window.exportProductsCsv = function () {
     downloadCsv('/api/admin/products/export.csv' +
       exportRangeQuery('exportProdFrom', 'exportProdTo'),
-      'menkote-products-' + new Date().toISOString().slice(0, 10) + '.csv',
+      'kendomart-products-' + new Date().toISOString().slice(0, 10) + '.csv',
       el('exportProdMsg'), 'Đã xuất CSV sản phẩm');
   };
   /* Nhập sản phẩm CSV: chọn file hoặc dán text, gửi nguyên văn
@@ -5140,7 +5140,7 @@
         /(?:\+?84|0)[\s.()-]*[1-9](?:[\s.()-]*\d){8}/.test(noDates);
     }
     return new Promise(function (resolve, reject) {
-      if (fn === 'getBootstrap') return resolve({ shopName: 'MENKOTE', currency: 'VND',
+      if (fn === 'getBootstrap') return resolve({ shopName: 'KENDOMART', currency: 'VND',
         googleClientId: '', shippingFee: 0, freeShipFrom: 0, bankInfo: '',
         lowStockThreshold: DEMO_DB.lowStockThreshold == null ? 3 : DEMO_DB.lowStockThreshold,
         loyalty: { earnVndPerPoint: 10000, pointValueVnd: 1000,

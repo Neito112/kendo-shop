@@ -1,7 +1,33 @@
-# MENKOTE — bản test GitHub + Cloudflare
+# KENDOMART — bản test GitHub + Cloudflare
 
 Website bán sản phẩm kendo theo cấu trúc danh mục kendoshop.com
 (Bogu / Uniform / Shinai / Bokken / Bag / Kendo goods), viết lại hoàn toàn.
+
+## Thương hiệu KENDOMART (Tiến chốt 26/12/2026)
+
+Logo final: **[Ensō K]ENDOMART** Rampart One Regular (chắp vá) +
+triện son 剣道 ở miệng ensō vị trí B; bộ gốc tại
+`~/workspace/kendomart-brand-v2/final/` (README/meta/giấy phép OFL
+ở đó). Web dùng bản compact nét đậm cho header nhỏ:
+`assets/logo-kendomart.svg` (header, nền sáng),
+`assets/logo-kendomart-on-dark.svg` (footer chàm), favicon/PWA
+`assets/icon.svg` + `icon-192/512/maskable-512.png` + `favicon.ico`
+gốc repo. Mặt tiền (title/meta/OG/JSON-LD, header/footer mọi trang
+tĩnh + SSR catalog/product, chuỗi giao diện VI/EN, email hệ thống,
+manifest, tên file xuất CSV/backup, admin giả định demo,
+`settings.shopName` seed trong `schema.sql` + mặc định API/demo)
+đã đổi MENKOTE -> KENDOMART. D1 live còn `shopName='MENKOTE'`:
+áp `migration11.sql` khi deploy (chỉ đổi khi còn đúng giá trị cũ)
+hoặc sửa trong trang quản trị — vòng tách push thương hiệu này
+chưa áp D1.
+
+Chỗ còn chữ MENKOTE/menkote là **lịch sử/tương thích, cố ý giữ**:
+khóa local/sessionStorage `menkote*` (giỏ/ngôn ngữ/consent/draft —
+đổi là mất dữ liệu khách cũ), global `MENKOTE_PROVINCES*`/
+`MENKOTE_ANALYTICS`, marker DB `menkote:cancelled-unpaid`, tiền tố
+cache SW `menkote-v9-5`, comment đầu `assets/app.css`, migration
+cũ 1–9 và các mục lịch sử trong README này. Không chỗ nào trong
+số đó hiện ra mặt tiền khách hàng.
 
 ## Giao diện (direction)
 
@@ -525,7 +551,7 @@ không vỡ.
 |---|---|---|---|
 | `PAYMENT_WEBHOOK_SECRET` | Secret | Khi bật webhook | Khóa HMAC-SHA256 xác thực `X-Signature` của webhook thanh toán. Chưa đặt: webhook trả 503. |
 | `RESEND_API_KEY` | Secret | Khi gửi mail | API key Resend. Thiếu một trong hai biến mail: không gửi mail, `mailConfigured:false`. |
-| `MAIL_FROM` | Variable | Khi gửi mail | Địa chỉ gửi thuộc domain đã xác thực ở Resend, vd `MENKOTE <shop@domain-cua-ban>`. |
+| `MAIL_FROM` | Variable | Khi gửi mail | Địa chỉ gửi thuộc domain đã xác thực ở Resend, vd `KENDOMART <shop@domain-cua-ban>`. |
 | `SITE_URL` | Variable | Không | Gốc URL công khai cho link trong mail (vd `https://kendo-shop.pages.dev`); không đặt thì lấy origin của request. |
 
 Không ghi giá trị secret vào repo/`wrangler.toml`.
@@ -589,7 +615,7 @@ Không ghi giá trị secret vào repo/`wrangler.toml`.
   (UTC), khớp dashboard hiện tại, không phân biệt đã thanh toán.
   `GET /api/admin/orders/export.csv` (cùng quyền) xuất toàn bộ đơn
   CSV UTF-8 có BOM, `Content-Type: text/csv`, filename
-  `menkote-orders-<ngày>.csv`, chống CSV injection bằng prefix
+  `kendomart-orders-<ngày>.csv`, chống CSV injection bằng prefix
   dấu nháy đơn cho ô bắt đầu `= + - @ | %` tab CR VT FF NBSP
   (kể cả sau khoảng trắng đầu ô). Giới hạn: xuất
   toàn bộ đơn một lần, chưa lọc theo khoảng ngày/trạng thái.
@@ -919,10 +945,11 @@ chặn; cột đã có từ bản cũ chạy dở khôi phục được), hồi 
 
 ### 2) PWA
 
-- `manifest.webmanifest` (name/short_name MENKOTE, `start_url`
-  `/index.html`, scope `/`, display standalone, theme
-  `#24365e`, nền `#f6f4ee`) + icon chữ M từ logo `MENKOTE.`
-  (chấm cam như logo, vẽ đa giác, không bịa ảnh sản phẩm):
+- `manifest.webmanifest` (name `KENDOMART — Trang bị kendo`,
+  short_name KENDOMART, `start_url` `/index.html`, scope `/`,
+  display standalone, theme `#131e2e`, nền `#e8e9e3`) + icon
+  ensō K cọ + triện son 剣道 của logo KENDOMART final
+  (không bịa ảnh sản phẩm):
   `assets/icon.svg`, `icon-192.png`, `icon-512.png`,
   `icon-maskable-512.png`. Mọi trang HTML + SSR `pageShell` có
   `theme-color`, link manifest/icon/apple-touch-icon.

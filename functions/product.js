@@ -1,4 +1,4 @@
-// MENKOTE SSR chi tiết sản phẩm — route /product (Pages Functions).
+// KENDOMART SSR chi tiết sản phẩm — route /product (Pages Functions).
 // Không đụng product.html tĩnh: URL /product.html?id= vẫn do file tĩnh phục vụ.
 // Query: slug (ưu tiên) hoặc id. Không tồn tại/ngừng bán -> 404 + noindex.
 import {
@@ -54,7 +54,7 @@ export async function onRequestGet(context) {
   const stock = totalStock(p);
   const canonical = origin + '/product?slug=' + encodeURIComponent(p.slug);
   const description = (p.description || '').trim() ||
-    (p.name + ' tại MENKOTE, giá ' + fmt(range.min) + ', ' +
+    (p.name + ' tại KENDOMART, giá ' + fmt(range.min) + ', ' +
      (stock > 0 ? 'còn ' + stock + ' sản phẩm.' : 'đang hết hàng.'));
   const img = safeImageUrl(p.image_url);
   const offers = vs.length > 1
@@ -133,7 +133,7 @@ export async function onRequestGet(context) {
       related.map((x) => cardHtml(origin, categories, x)).join('') + '</div>' : '') +
     '</section></main>';
   return htmlResponse(pageShell({
-    origin, page: 'product', title: p.name + ' — MENKOTE',
+    origin, page: 'product', title: p.name + ' — KENDOMART',
     description: description.slice(0, 300), canonical, ogType: 'product',
     ogImage: img, categories, mainHtml,
     jsonLdBlocks: [productLd, organizationLd(origin), breadcrumbLd([
@@ -172,8 +172,8 @@ function reviewsHtml(agg, reviews) {
 
 function notFound(origin, categories, note) {
   return htmlResponse(pageShell({
-    origin, page: 'product', title: 'Không tìm thấy sản phẩm — MENKOTE',
-    description: 'Sản phẩm không tồn tại hoặc đã ngừng bán tại MENKOTE.',
+    origin, page: 'product', title: 'Không tìm thấy sản phẩm — KENDOMART',
+    description: 'Sản phẩm không tồn tại hoặc đã ngừng bán tại KENDOMART.',
     canonical: origin + '/catalog', ogType: 'website', categories,
     noindex: true,
     mainHtml: '<main class="wrap page" id="main" tabindex="-1">' +

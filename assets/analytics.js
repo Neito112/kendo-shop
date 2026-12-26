@@ -1,4 +1,4 @@
-/* MENKOTE analytics loader (giai đoạn 9) — cùng origin, chỉ được
+/* KENDOMART analytics loader (giai đoạn 9) — cùng origin, chỉ được
    assets/app.js nạp SAU KHI khách đồng ý cookie VÀ shop đã cấu
    hình GA measurement ID (env GA_MEASUREMENT_ID hoặc settings).
    Không đồng ý / chưa cấu hình ID: file này không được tải, không

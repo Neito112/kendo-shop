@@ -1,4 +1,4 @@
--- MENKOTE — Cloudflare D1 schema + seed danh mục/cài đặt (không seed sản phẩm)
+-- KENDOMART — Cloudflare D1 schema + seed danh mục/cài đặt (không seed sản phẩm)
 -- Chạy trong Cloudflare Dashboard > D1 > kendo-shop-db > Console,
 -- hoặc: npx wrangler d1 execute kendo-shop-db --remote --file=schema.sql
 
@@ -456,7 +456,7 @@ INSERT OR IGNORE INTO categories(id,name,slug,parent,parent_id,sort,active) VALU
   ('goods','Phụ kiện kendo','phu-kien-kendo','',NULL,6,1);
 
 INSERT OR IGNORE INTO settings(key,value) VALUES
-  ('shopName','MENKOTE'),
+  ('shopName','KENDOMART'),
   ('shippingFee','0'),
   ('freeShipFrom','0'),
   ('bankInfo',''),
